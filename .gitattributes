@@ -1,0 +1,2 @@
+# Keep every file byte-for-byte (the oracle pins SHA-256 hashes; no line-ending conversion).
+* -text

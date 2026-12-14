@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="57cc81bc-67cd-46c9-b04d-58695162f517" name="&lt;USER&gt;@&lt;COMPUTER&gt; 2026-11-29 17:10:08" runUser="&lt;COMPUTER&gt;\&lt;USER&gt;" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-29T17:10:08.5663421+08:00" queuing="2026-11-29T17:10:08.5663423+08:00" start="2026-11-29T17:10:07.9851503+08:00" finish="2026-11-29T17:10:08.5852421+08:00" />
+  <TestSettings name="default" id="21d6347e-1d4a-4528-92e1-d62841cd0b92">
+    <Deployment runDeploymentRoot="&lt;USER&gt;_&lt;COMPUTER&gt;_2026-11-29_17_10_08" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="af8460e0-0bc8-4bab-b3ce-d9fa72bea87d" testId="b13d02d6-d8bf-23e6-56ba-8ed1fe77aa56" testName="Imu.Tests.Exp2.HiddenTests.C6_SilenceFromLastPacket_OneMsBefore" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002101" startTime="2026-11-29T17:10:08.5448342+08:00" endTime="2026-11-29T17:10:08.5448343+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af8460e0-0bc8-4bab-b3ce-d9fa72bea87d" />
+    <UnitTestResult executionId="71f4830f-fedd-463a-98b8-e342cece06d5" testId="6dcf449d-b554-8d22-c6ef-dfba7e51e903" testName="Imu.Tests.Exp2.HiddenTests.C6_InvalidPacketDoesNotResetSilence" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002606" startTime="2026-11-29T17:10:08.5453171+08:00" endTime="2026-11-29T17:10:08.5453171+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="71f4830f-fedd-463a-98b8-e342cece06d5">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: WaitingToRetry&#xD;
+Actual:   Connected</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C6_InvalidPacketDoesNotResetSilence() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 416&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="10d519a2-d409-4962-8785-ef70e6dbedf2" testId="2dc9c914-020a-d9d3-659e-511189dac5c8" testName="Imu.Tests.Exp2.HiddenTests.C6_SilenceFromConnectTime_AtThreshold" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002274" startTime="2026-11-29T17:10:08.5433764+08:00" endTime="2026-11-29T17:10:08.5433764+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="10d519a2-d409-4962-8785-ef70e6dbedf2">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: WaitingToRetry&#xD;
+Actual:   Connected</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C6_SilenceFromConnectTime_AtThreshold() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 325&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="041aeda3-ce61-44fe-a9d9-9f5684ccd8b0" testId="8bb74aa9-eaa2-f7b0-a4d2-c014c341b929" testName="Imu.Tests.Exp2.HiddenTests.C12_NoEnumerationWhileWaiting" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002863" startTime="2026-11-29T17:10:08.5019206+08:00" endTime="2026-11-29T17:10:08.5019207+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="041aeda3-ce61-44fe-a9d9-9f5684ccd8b0" />
+    <UnitTestResult executionId="2ad716f4-f245-4370-9c2a-f716309fd148" testId="900d4254-faec-d0fe-af8e-3c63defcdf00" testName="Imu.Tests.Exp2.HiddenTests.C6_SilenceFromLastPacket_AtThreshold" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002984" startTime="2026-11-29T17:10:08.5450831+08:00" endTime="2026-11-29T17:10:08.5450831+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ad716f4-f245-4370-9c2a-f716309fd148">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: WaitingToRetry&#xD;
+Actual:   Connected</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C6_SilenceFromLastPacket_AtThreshold() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 389&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b6c5a2c2-d9bb-4c18-ae17-f557b6308566" testId="d3025904-2430-2504-46fa-8f88ebb90404" testName="Imu.Tests.Exp2.HiddenTests.C9_DisposedWhenDetectWindowExpires" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002888" startTime="2026-11-29T17:10:08.5431638+08:00" endTime="2026-11-29T17:10:08.5431639+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b6c5a2c2-d9bb-4c18-ae17-f557b6308566">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: Detecting&#xD;
+Actual:   WaitingToRetry</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C9_DisposedWhenDetectWindowExpires() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 626&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="62646dff-da00-4fe1-9856-770075a17bf5" testId="424f27b4-60a9-d272-4227-1dcc1735893e" testName="Imu.Tests.Exp2.HiddenTests.C12_TickAfterDisposeDoesNothing" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0001490" startTime="2026-11-29T17:10:08.5448014+08:00" endTime="2026-11-29T17:10:08.5448015+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62646dff-da00-4fe1-9856-770075a17bf5" />
+    <UnitTestResult executionId="be421632-9d2b-434b-8bc2-a5cbc85b5df7" testId="aeb1f4bf-de7a-cac6-11af-25e85a7ae565" testName="Imu.Tests.Exp2.HiddenTests.C2_PortsEnumeratedOnceAtScanStart" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0003351" startTime="2026-11-29T17:10:08.5458859+08:00" endTime="2026-11-29T17:10:08.5458859+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be421632-9d2b-434b-8bc2-a5cbc85b5df7">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: Detecting&#xD;
+Actual:   WaitingToRetry</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C2_PortsEnumeratedOnceAtScanStart() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 80&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="01ea585a-718d-4f27-92d2-f63bdb9673ff" testId="d35b9515-21ab-ca49-269e-888ed0c39278" testName="Imu.Tests.Exp2.HiddenTests.C7_WaitOneMsBeforeBackoff" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0001482" startTime="2026-11-29T17:10:08.5447827+08:00" endTime="2026-11-29T17:10:08.5447827+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="01ea585a-718d-4f27-92d2-f63bdb9673ff" />
+    <UnitTestResult executionId="09be376a-6725-4c45-af69-a15f184dc091" testId="cf6c1c77-18c6-3f4c-3a86-cdbd0edf0786" testName="Imu.Tests.Exp2.HiddenTests.C12_TickAfterDisposeRaisesNoPackets" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0099061" startTime="2026-11-29T17:10:08.5010791+08:00" endTime="2026-11-29T17:10:08.5010792+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="09be376a-6725-4c45-af69-a15f184dc091" />
+    <UnitTestResult executionId="5ab25605-fb26-44e9-adb6-f2d8f5c30717" testId="62c7f3a9-fcbe-5cf8-576f-504be2b17f78" testName="Imu.Tests.Exp2.HiddenTests.C7_BackoffCapsAtMaxBackoff" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0003292" startTime="2026-11-29T17:10:08.5022352+08:00" endTime="2026-11-29T17:10:08.5022353+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5ab25605-fb26-44e9-adb6-f2d8f5c30717" />
+    <UnitTestResult executionId="e2bfa07c-51c3-4c03-ae08-a79d098bd3e5" testId="292042ad-35ea-21ad-8fa8-b0f3f494fa67" testName="Imu.Tests.Exp2.HiddenTests.C9_DisposedOnReadErrorWhileConnected" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002685" startTime="2026-11-29T17:10:08.5427289+08:00" endTime="2026-11-29T17:10:08.5427289+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e2bfa07c-51c3-4c03-ae08-a79d098bd3e5" />
+    <UnitTestResult executionId="309bdf36-c441-4a74-a3a8-61ecd466e495" testId="1e11f63b-7b14-bf0e-86c1-e2f1c711fb8d" testName="Imu.Tests.Exp2.HiddenTests.C6_SilenceFromConnectTime_OneMsBefore" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0001488" startTime="2026-11-29T17:10:08.5459444+08:00" endTime="2026-11-29T17:10:08.5459445+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="309bdf36-c441-4a74-a3a8-61ecd466e495" />
+    <UnitTestResult executionId="a03271d3-403a-4ee6-8015-1d1bce03b162" testId="5b312fc1-004e-bcf1-3e07-276e97d849b0" testName="Imu.Tests.Exp2.HiddenTests.C9_DisposedByManagerDisposeWhileDetecting" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002973" startTime="2026-11-29T17:10:08.5436368+08:00" endTime="2026-11-29T17:10:08.5436369+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a03271d3-403a-4ee6-8015-1d1bce03b162">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: Detecting&#xD;
+Actual:   Connected</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C9_DisposedByManagerDisposeWhileDetecting() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 759&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="027c3c54-05e9-4355-8700-67549992bd48" testId="494c4e9f-e62b-9ffa-e491-f2df6f2b552e" testName="Imu.Tests.Exp2.HiddenTests.C5_ConnectingPacketThenLaterPackets" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0003839" startTime="2026-11-29T17:10:08.5459627+08:00" endTime="2026-11-29T17:10:08.5459627+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="027c3c54-05e9-4355-8700-67549992bd48" />
+    <UnitTestResult executionId="c6f7431a-dbfd-4f13-b760-45222fee3a2f" testId="34c3ad11-4b35-a68f-1196-417ca7f2e742" testName="Imu.Tests.Exp2.HiddenTests.C1_MultiDigitNamesSortedOrdinally" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002923" startTime="2026-11-29T17:10:08.5145387+08:00" endTime="2026-11-29T17:10:08.5145387+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c6f7431a-dbfd-4f13-b760-45222fee3a2f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: Detecting&#xD;
+Actual:   Connected</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C1_MultiDigitNamesSortedOrdinally() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 29&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e2c30f02-bff5-429e-a9d8-13a05f5a9fd3" testId="8bea13fe-a35c-2bbe-d7f8-dc888a8bbc82" testName="Imu.Tests.Exp2.HiddenTests.C10_NoBytesCarriedAcrossReconnect" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0003585" startTime="2026-11-29T17:10:08.5142895+08:00" endTime="2026-11-29T17:10:08.5142896+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e2c30f02-bff5-429e-a9d8-13a05f5a9fd3">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: Detecting&#xD;
+Actual:   Connected</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C10_NoBytesCarriedAcrossReconnect() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 821&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="81e3abfa-9ef9-4bae-80b3-c49a3acfc0ef" testId="f29d17ca-b088-b39f-7451-13e4f7ad91a2" testName="Imu.Tests.Exp2.HiddenTests.C2_PortAddedDuringScanWaitsForNextScan" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002716" startTime="2026-11-29T17:10:08.5447537+08:00" endTime="2026-11-29T17:10:08.5447538+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="81e3abfa-9ef9-4bae-80b3-c49a3acfc0ef">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: Detecting&#xD;
+Actual:   WaitingToRetry</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C2_PortAddedDuringScanWaitsForNextScan() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 124&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="75d28f3d-561b-45d0-aef3-8ed146a763bf" testId="92928d0d-b094-277f-0cba-4f62cc301577" testName="Imu.Tests.Exp2.HiddenTests.C4_ReadErrorAfterSilentReads" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0011978" startTime="2026-11-29T17:10:08.5134967+08:00" endTime="2026-11-29T17:10:08.5134969+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="75d28f3d-561b-45d0-aef3-8ed146a763bf">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: Detecting&#xD;
+Actual:   Connected</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C4_ReadErrorAfterSilentReads() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 228&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4e800cb3-03e8-44fd-88f0-545f3c72b2af" testId="3f867fc0-326c-f163-f5c3-780a67f20777" testName="Imu.Tests.Exp2.HiddenTests.C7_WaitEndsAtBackoff_ConnectsInSameTick" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0001664" startTime="2026-11-29T17:10:08.5459286+08:00" endTime="2026-11-29T17:10:08.5459286+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4e800cb3-03e8-44fd-88f0-545f3c72b2af" />
+    <UnitTestResult executionId="29af3168-5493-4960-a2a4-65092e2682df" testId="d91a1e93-dd66-dc87-cdd9-cb928c5a47dc" testName="Imu.Tests.Exp2.HiddenTests.C3_DetectWindowOpenOneMsBeforeExpiry" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002575" startTime="2026-11-29T17:10:08.5139847+08:00" endTime="2026-11-29T17:10:08.5139848+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29af3168-5493-4960-a2a4-65092e2682df">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: Detecting&#xD;
+Actual:   Connected</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C3_DetectWindowOpenOneMsBeforeExpiry() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 160&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7d39cb47-1f06-4a65-b333-6d275e80fddb" testId="7aef173f-05fc-493f-2a3f-1538842bec13" testName="Imu.Tests.Exp2.HiddenTests.C9_DisposedOnceByManagerDispose" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002560" startTime="2026-11-29T17:10:08.5459109+08:00" endTime="2026-11-29T17:10:08.5459109+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7d39cb47-1f06-4a65-b333-6d275e80fddb" />
+    <UnitTestResult executionId="37ea73dd-84d6-4104-8ada-3965869d6cc4" testId="772d4fa3-248c-3b04-f586-856be5646754" testName="Imu.Tests.Exp2.HiddenTests.C9_DisposedOnSilenceLoss" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0003215" startTime="2026-11-29T17:10:08.5451027+08:00" endTime="2026-11-29T17:10:08.5451027+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="37ea73dd-84d6-4104-8ada-3965869d6cc4" />
+    <UnitTestResult executionId="45dd540b-5593-4734-9f6e-585d9e4ca15a" testId="36575f97-26a6-e599-b451-d22347b3f5aa" testName="Imu.Tests.Exp2.HiddenTests.C3_DetectWindowExpiresAtThreshold" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002276" startTime="2026-11-29T17:10:08.5429428+08:00" endTime="2026-11-29T17:10:08.5429428+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="45dd540b-5593-4734-9f6e-585d9e4ca15a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: Detecting&#xD;
+Actual:   Connected</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C3_DetectWindowExpiresAtThreshold() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 184&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b8335e77-0279-41a4-8f96-0bd38ea2f71c" testId="3c793530-6e1e-20c5-28f7-7932ab6bf190" testName="Imu.Tests.Exp2.HiddenTests.C4_OpenFailureThenReadErrorThenConnect" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0004594" startTime="2026-11-29T17:10:08.5015740+08:00" endTime="2026-11-29T17:10:08.5015741+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b8335e77-0279-41a4-8f96-0bd38ea2f71c" />
+    <UnitTestResult executionId="b68251ef-7b9c-4df1-9348-81012d31ff84" testId="9cf7cbd3-f34f-f858-710b-d311a82f7be2" testName="Imu.Tests.Exp2.HiddenTests.C9_DisposedOnReadErrorWhileDetecting" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0006732" startTime="2026-11-29T17:10:08.5422636+08:00" endTime="2026-11-29T17:10:08.5422637+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b68251ef-7b9c-4df1-9348-81012d31ff84" />
+    <UnitTestResult executionId="eccca238-10b5-478d-9a15-54eb46d58144" testId="e6b506e2-a12b-bc26-9c7b-b964c7bc782c" testName="Imu.Tests.Exp2.HiddenTests.C11_PortAppearsAfterEmptyScan" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002274" startTime="2026-11-29T17:10:08.5459804+08:00" endTime="2026-11-29T17:10:08.5459804+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eccca238-10b5-478d-9a15-54eb46d58144" />
+    <UnitTestResult executionId="ac4fb948-b897-4370-94ac-385ecac8abc3" testId="3730b48d-08bc-ca79-e6c8-471c7acb4f03" testName="Imu.Tests.Exp2.HiddenTests.C11_EmptyPortListFailsScan" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0001800" startTime="2026-11-29T17:10:08.5448180+08:00" endTime="2026-11-29T17:10:08.5448180+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac4fb948-b897-4370-94ac-385ecac8abc3" />
+    <UnitTestResult executionId="2d81d056-a63b-4d8d-a6b3-de68ba84a27c" testId="8014d6ac-e62d-d400-d473-d508ce1bc5b5" testName="Imu.Tests.Exp2.HiddenTests.C7_FirstWaitAfterLossIsInitialBackoff" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0095898" startTime="2026-11-29T17:10:08.4917195+08:00" endTime="2026-11-29T17:10:08.4917517+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2d81d056-a63b-4d8d-a6b3-de68ba84a27c" />
+    <UnitTestResult executionId="9f59cf7d-854d-4328-a003-71d0a91232cd" testId="00e206ec-04f0-7ea1-4ebd-e0a7542202ad" testName="Imu.Tests.Exp2.HiddenTests.C5_TwoPacketsInConnectingRead" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0004217" startTime="2026-11-29T17:10:08.5427109+08:00" endTime="2026-11-29T17:10:08.5427110+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f59cf7d-854d-4328-a003-71d0a91232cd" />
+    <UnitTestResult executionId="6ba4d994-1bd2-46a9-ae8b-fd5f50e9ff08" testId="d1ed6efb-09fc-af34-fceb-37bb85a433a9" testName="Imu.Tests.Exp2.HiddenTests.C8_ConnectResetsFailureCount" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002544" startTime="2026-11-29T17:10:08.5448525+08:00" endTime="2026-11-29T17:10:08.5448525+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ba4d994-1bd2-46a9-ae8b-fd5f50e9ff08" />
+    <UnitTestResult executionId="a75f3175-a51b-4484-84d6-6053604043be" testId="498d021a-848b-f44c-4974-1e94e152e3b4" testName="Imu.Tests.Exp2.HiddenTests.C10_NoBytesCarriedToNextPort" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002559" startTime="2026-11-29T17:10:08.5426743+08:00" endTime="2026-11-29T17:10:08.5426744+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a75f3175-a51b-4484-84d6-6053604043be">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: Detecting&#xD;
+Actual:   Connected</Message>
+          <StackTrace>   at Imu.Tests.Exp2.HiddenTests.C10_NoBytesCarriedToNextPort() in <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs:line 782&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8c109972-f6d8-43e0-82b7-28f6358f6015" testId="79607071-f06f-a4c5-5bea-afa7916aac9f" testName="Imu.Tests.Exp2.HiddenTests.C1_OrdinalIsCaseSensitive" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0001867" startTime="2026-11-29T17:10:08.5436601+08:00" endTime="2026-11-29T17:10:08.5436601+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8c109972-f6d8-43e0-82b7-28f6358f6015" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C1_OrdinalIsCaseSensitive" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="79607071-f06f-a4c5-5bea-afa7916aac9f">
+      <Execution id="8c109972-f6d8-43e0-82b7-28f6358f6015" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C1_OrdinalIsCaseSensitive" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C12_NoEnumerationWhileWaiting" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="8bb74aa9-eaa2-f7b0-a4d2-c014c341b929">
+      <Execution id="041aeda3-ce61-44fe-a9d9-9f5684ccd8b0" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C12_NoEnumerationWhileWaiting" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C7_FirstWaitAfterLossIsInitialBackoff" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="8014d6ac-e62d-d400-d473-d508ce1bc5b5">
+      <Execution id="2d81d056-a63b-4d8d-a6b3-de68ba84a27c" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C7_FirstWaitAfterLossIsInitialBackoff" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C9_DisposedOnSilenceLoss" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="772d4fa3-248c-3b04-f586-856be5646754">
+      <Execution id="37ea73dd-84d6-4104-8ada-3965869d6cc4" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C9_DisposedOnSilenceLoss" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C6_SilenceFromLastPacket_OneMsBefore" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="b13d02d6-d8bf-23e6-56ba-8ed1fe77aa56">
+      <Execution id="af8460e0-0bc8-4bab-b3ce-d9fa72bea87d" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C6_SilenceFromLastPacket_OneMsBefore" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C11_EmptyPortListFailsScan" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="3730b48d-08bc-ca79-e6c8-471c7acb4f03">
+      <Execution id="ac4fb948-b897-4370-94ac-385ecac8abc3" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C11_EmptyPortListFailsScan" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C3_DetectWindowOpenOneMsBeforeExpiry" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="d91a1e93-dd66-dc87-cdd9-cb928c5a47dc">
+      <Execution id="29af3168-5493-4960-a2a4-65092e2682df" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C3_DetectWindowOpenOneMsBeforeExpiry" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C8_ConnectResetsFailureCount" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="d1ed6efb-09fc-af34-fceb-37bb85a433a9">
+      <Execution id="6ba4d994-1bd2-46a9-ae8b-fd5f50e9ff08" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C8_ConnectResetsFailureCount" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C9_DisposedOnReadErrorWhileConnected" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="292042ad-35ea-21ad-8fa8-b0f3f494fa67">
+      <Execution id="e2bfa07c-51c3-4c03-ae08-a79d098bd3e5" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C9_DisposedOnReadErrorWhileConnected" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C9_DisposedOnReadErrorWhileDetecting" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="9cf7cbd3-f34f-f858-710b-d311a82f7be2">
+      <Execution id="b68251ef-7b9c-4df1-9348-81012d31ff84" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C9_DisposedOnReadErrorWhileDetecting" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C9_DisposedByManagerDisposeWhileDetecting" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="5b312fc1-004e-bcf1-3e07-276e97d849b0">
+      <Execution id="a03271d3-403a-4ee6-8015-1d1bce03b162" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C9_DisposedByManagerDisposeWhileDetecting" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C4_ReadErrorAfterSilentReads" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="92928d0d-b094-277f-0cba-4f62cc301577">
+      <Execution id="75d28f3d-561b-45d0-aef3-8ed146a763bf" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C4_ReadErrorAfterSilentReads" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C9_DisposedWhenDetectWindowExpires" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="d3025904-2430-2504-46fa-8f88ebb90404">
+      <Execution id="b6c5a2c2-d9bb-4c18-ae17-f557b6308566" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C9_DisposedWhenDetectWindowExpires" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C6_SilenceFromLastPacket_AtThreshold" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="900d4254-faec-d0fe-af8e-3c63defcdf00">
+      <Execution id="2ad716f4-f245-4370-9c2a-f716309fd148" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C6_SilenceFromLastPacket_AtThreshold" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C7_WaitEndsAtBackoff_ConnectsInSameTick" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="3f867fc0-326c-f163-f5c3-780a67f20777">
+      <Execution id="4e800cb3-03e8-44fd-88f0-545f3c72b2af" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C7_WaitEndsAtBackoff_ConnectsInSameTick" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C4_OpenFailureThenReadErrorThenConnect" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="3c793530-6e1e-20c5-28f7-7932ab6bf190">
+      <Execution id="b8335e77-0279-41a4-8f96-0bd38ea2f71c" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C4_OpenFailureThenReadErrorThenConnect" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C7_WaitOneMsBeforeBackoff" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="d35b9515-21ab-ca49-269e-888ed0c39278">
+      <Execution id="01ea585a-718d-4f27-92d2-f63bdb9673ff" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C7_WaitOneMsBeforeBackoff" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C10_NoBytesCarriedToNextPort" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="498d021a-848b-f44c-4974-1e94e152e3b4">
+      <Execution id="a75f3175-a51b-4484-84d6-6053604043be" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C10_NoBytesCarriedToNextPort" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C6_SilenceFromConnectTime_OneMsBefore" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="1e11f63b-7b14-bf0e-86c1-e2f1c711fb8d">
+      <Execution id="309bdf36-c441-4a74-a3a8-61ecd466e495" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C6_SilenceFromConnectTime_OneMsBefore" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C2_PortsEnumeratedOnceAtScanStart" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="aeb1f4bf-de7a-cac6-11af-25e85a7ae565">
+      <Execution id="be421632-9d2b-434b-8bc2-a5cbc85b5df7" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C2_PortsEnumeratedOnceAtScanStart" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C12_TickAfterDisposeDoesNothing" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="424f27b4-60a9-d272-4227-1dcc1735893e">
+      <Execution id="62646dff-da00-4fe1-9856-770075a17bf5" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C12_TickAfterDisposeDoesNothing" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C6_SilenceFromConnectTime_AtThreshold" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="2dc9c914-020a-d9d3-659e-511189dac5c8">
+      <Execution id="10d519a2-d409-4962-8785-ef70e6dbedf2" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C6_SilenceFromConnectTime_AtThreshold" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C3_DetectWindowExpiresAtThreshold" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="36575f97-26a6-e599-b451-d22347b3f5aa">
+      <Execution id="45dd540b-5593-4734-9f6e-585d9e4ca15a" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C3_DetectWindowExpiresAtThreshold" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C10_NoBytesCarriedAcrossReconnect" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="8bea13fe-a35c-2bbe-d7f8-dc888a8bbc82">
+      <Execution id="e2c30f02-bff5-429e-a9d8-13a05f5a9fd3" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C10_NoBytesCarriedAcrossReconnect" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C1_MultiDigitNamesSortedOrdinally" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="34c3ad11-4b35-a68f-1196-417ca7f2e742">
+      <Execution id="c6f7431a-dbfd-4f13-b760-45222fee3a2f" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C1_MultiDigitNamesSortedOrdinally" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C7_BackoffCapsAtMaxBackoff" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="62c7f3a9-fcbe-5cf8-576f-504be2b17f78">
+      <Execution id="5ab25605-fb26-44e9-adb6-f2d8f5c30717" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C7_BackoffCapsAtMaxBackoff" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C12_TickAfterDisposeRaisesNoPackets" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="cf6c1c77-18c6-3f4c-3a86-cdbd0edf0786">
+      <Execution id="09be376a-6725-4c45-af69-a15f184dc091" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C12_TickAfterDisposeRaisesNoPackets" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C2_PortAddedDuringScanWaitsForNextScan" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="f29d17ca-b088-b39f-7451-13e4f7ad91a2">
+      <Execution id="81e3abfa-9ef9-4bae-80b3-c49a3acfc0ef" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C2_PortAddedDuringScanWaitsForNextScan" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C5_ConnectingPacketThenLaterPackets" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="494c4e9f-e62b-9ffa-e491-f2df6f2b552e">
+      <Execution id="027c3c54-05e9-4355-8700-67549992bd48" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C5_ConnectingPacketThenLaterPackets" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C9_DisposedOnceByManagerDispose" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="7aef173f-05fc-493f-2a3f-1538842bec13">
+      <Execution id="7d39cb47-1f06-4a65-b333-6d275e80fddb" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C9_DisposedOnceByManagerDispose" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C5_TwoPacketsInConnectingRead" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="00e206ec-04f0-7ea1-4ebd-e0a7542202ad">
+      <Execution id="9f59cf7d-854d-4328-a003-71d0a91232cd" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C5_TwoPacketsInConnectingRead" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C11_PortAppearsAfterEmptyScan" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="e6b506e2-a12b-bc26-9c7b-b964c7bc782c">
+      <Execution id="eccca238-10b5-478d-9a15-54eb46d58144" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C11_PortAppearsAfterEmptyScan" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.HiddenTests.C6_InvalidPacketDoesNotResetSilence" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.hidden\debug\imu.tests.exp2.hidden.dll" id="6dcf449d-b554-8d22-c6ef-dfba7e51e903">
+      <Execution id="71f4830f-fedd-463a-98b8-e342cece06d5" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Hidden\debug\Imu.Tests.Exp2.Hidden.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.HiddenTests" name="C6_InvalidPacketDoesNotResetSilence" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b13d02d6-d8bf-23e6-56ba-8ed1fe77aa56" executionId="af8460e0-0bc8-4bab-b3ce-d9fa72bea87d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6dcf449d-b554-8d22-c6ef-dfba7e51e903" executionId="71f4830f-fedd-463a-98b8-e342cece06d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2dc9c914-020a-d9d3-659e-511189dac5c8" executionId="10d519a2-d409-4962-8785-ef70e6dbedf2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8bb74aa9-eaa2-f7b0-a4d2-c014c341b929" executionId="041aeda3-ce61-44fe-a9d9-9f5684ccd8b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="900d4254-faec-d0fe-af8e-3c63defcdf00" executionId="2ad716f4-f245-4370-9c2a-f716309fd148" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d3025904-2430-2504-46fa-8f88ebb90404" executionId="b6c5a2c2-d9bb-4c18-ae17-f557b6308566" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="424f27b4-60a9-d272-4227-1dcc1735893e" executionId="62646dff-da00-4fe1-9856-770075a17bf5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aeb1f4bf-de7a-cac6-11af-25e85a7ae565" executionId="be421632-9d2b-434b-8bc2-a5cbc85b5df7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d35b9515-21ab-ca49-269e-888ed0c39278" executionId="01ea585a-718d-4f27-92d2-f63bdb9673ff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cf6c1c77-18c6-3f4c-3a86-cdbd0edf0786" executionId="09be376a-6725-4c45-af69-a15f184dc091" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="62c7f3a9-fcbe-5cf8-576f-504be2b17f78" executionId="5ab25605-fb26-44e9-adb6-f2d8f5c30717" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="292042ad-35ea-21ad-8fa8-b0f3f494fa67" executionId="e2bfa07c-51c3-4c03-ae08-a79d098bd3e5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e11f63b-7b14-bf0e-86c1-e2f1c711fb8d" executionId="309bdf36-c441-4a74-a3a8-61ecd466e495" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b312fc1-004e-bcf1-3e07-276e97d849b0" executionId="a03271d3-403a-4ee6-8015-1d1bce03b162" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="494c4e9f-e62b-9ffa-e491-f2df6f2b552e" executionId="027c3c54-05e9-4355-8700-67549992bd48" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="34c3ad11-4b35-a68f-1196-417ca7f2e742" executionId="c6f7431a-dbfd-4f13-b760-45222fee3a2f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8bea13fe-a35c-2bbe-d7f8-dc888a8bbc82" executionId="e2c30f02-bff5-429e-a9d8-13a05f5a9fd3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f29d17ca-b088-b39f-7451-13e4f7ad91a2" executionId="81e3abfa-9ef9-4bae-80b3-c49a3acfc0ef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92928d0d-b094-277f-0cba-4f62cc301577" executionId="75d28f3d-561b-45d0-aef3-8ed146a763bf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f867fc0-326c-f163-f5c3-780a67f20777" executionId="4e800cb3-03e8-44fd-88f0-545f3c72b2af" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d91a1e93-dd66-dc87-cdd9-cb928c5a47dc" executionId="29af3168-5493-4960-a2a4-65092e2682df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7aef173f-05fc-493f-2a3f-1538842bec13" executionId="7d39cb47-1f06-4a65-b333-6d275e80fddb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="772d4fa3-248c-3b04-f586-856be5646754" executionId="37ea73dd-84d6-4104-8ada-3965869d6cc4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="36575f97-26a6-e599-b451-d22347b3f5aa" executionId="45dd540b-5593-4734-9f6e-585d9e4ca15a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3c793530-6e1e-20c5-28f7-7932ab6bf190" executionId="b8335e77-0279-41a4-8f96-0bd38ea2f71c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9cf7cbd3-f34f-f858-710b-d311a82f7be2" executionId="b68251ef-7b9c-4df1-9348-81012d31ff84" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e6b506e2-a12b-bc26-9c7b-b964c7bc782c" executionId="eccca238-10b5-478d-9a15-54eb46d58144" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3730b48d-08bc-ca79-e6c8-471c7acb4f03" executionId="ac4fb948-b897-4370-94ac-385ecac8abc3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8014d6ac-e62d-d400-d473-d508ce1bc5b5" executionId="2d81d056-a63b-4d8d-a6b3-de68ba84a27c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00e206ec-04f0-7ea1-4ebd-e0a7542202ad" executionId="9f59cf7d-854d-4328-a003-71d0a91232cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1ed6efb-09fc-af34-fceb-37bb85a433a9" executionId="6ba4d994-1bd2-46a9-ae8b-fd5f50e9ff08" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="498d021a-848b-f44c-4974-1e94e152e3b4" executionId="a75f3175-a51b-4484-84d6-6053604043be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="79607071-f06f-a4c5-5bea-afa7916aac9f" executionId="8c109972-f6d8-43e0-82b7-28f6358f6015" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="33" executed="33" passed="20" failed="13" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.05]   Discovering: Imu.Tests.Exp2.Hidden&#xD;
+[xUnit.net 00:00:00.09]   Discovered:  Imu.Tests.Exp2.Hidden&#xD;
+[xUnit.net 00:00:00.09]   Starting:    Imu.Tests.Exp2.Hidden&#xD;
+[xUnit.net 00:00:00.15]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.15]       Expected: Detecting&#xD;
+[xUnit.net 00:00:00.15]       Actual:   Connected&#xD;
+[xUnit.net 00:00:00.15]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.16]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(228,0): at Imu.Tests.Exp2.HiddenTests.C4_ReadErrorAfterSilentReads()&#xD;
+[xUnit.net 00:00:00.16]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.16]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.16]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.16]       Expected: Detecting&#xD;
+[xUnit.net 00:00:00.16]       Actual:   Connected&#xD;
+[xUnit.net 00:00:00.16]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.16]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(160,0): at Imu.Tests.Exp2.HiddenTests.C3_DetectWindowOpenOneMsBeforeExpiry()&#xD;
+[xUnit.net 00:00:00.16]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.16]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.16]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.16]       Expected: Detecting&#xD;
+[xUnit.net 00:00:00.16]       Actual:   Connected&#xD;
+[xUnit.net 00:00:00.16]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.16]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(821,0): at Imu.Tests.Exp2.HiddenTests.C10_NoBytesCarriedAcrossReconnect()&#xD;
+[xUnit.net 00:00:00.16]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.16]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.16]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.16]       Expected: Detecting&#xD;
+[xUnit.net 00:00:00.16]       Actual:   Connected&#xD;
+[xUnit.net 00:00:00.16]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.16]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(29,0): at Imu.Tests.Exp2.HiddenTests.C1_MultiDigitNamesSortedOrdinally()&#xD;
+[xUnit.net 00:00:00.16]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.16]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.19]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.19]       Expected: Detecting&#xD;
+[xUnit.net 00:00:00.19]       Actual:   Connected&#xD;
+[xUnit.net 00:00:00.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.19]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(782,0): at Imu.Tests.Exp2.HiddenTests.C10_NoBytesCarriedToNextPort()&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.19]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.19]       Expected: Detecting&#xD;
+[xUnit.net 00:00:00.19]       Actual:   Connected&#xD;
+[xUnit.net 00:00:00.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.19]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(184,0): at Imu.Tests.Exp2.HiddenTests.C3_DetectWindowExpiresAtThreshold()&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.19]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.19]       Expected: Detecting&#xD;
+[xUnit.net 00:00:00.19]       Actual:   WaitingToRetry&#xD;
+[xUnit.net 00:00:00.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.19]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(626,0): at Imu.Tests.Exp2.HiddenTests.C9_DisposedWhenDetectWindowExpires()&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.19]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.19]       Expected: WaitingToRetry&#xD;
+[xUnit.net 00:00:00.19]       Actual:   Connected&#xD;
+[xUnit.net 00:00:00.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.19]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(325,0): at Imu.Tests.Exp2.HiddenTests.C6_SilenceFromConnectTime_AtThreshold()&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.19]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.19]       Expected: Detecting&#xD;
+[xUnit.net 00:00:00.19]       Actual:   Connected&#xD;
+[xUnit.net 00:00:00.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.19]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(759,0): at Imu.Tests.Exp2.HiddenTests.C9_DisposedByManagerDisposeWhileDetecting()&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.19]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.19]       Expected: Detecting&#xD;
+[xUnit.net 00:00:00.19]       Actual:   WaitingToRetry&#xD;
+[xUnit.net 00:00:00.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.19]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(124,0): at Imu.Tests.Exp2.HiddenTests.C2_PortAddedDuringScanWaitsForNextScan()&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.19]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.19]       Expected: WaitingToRetry&#xD;
+[xUnit.net 00:00:00.19]       Actual:   Connected&#xD;
+[xUnit.net 00:00:00.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.19]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(389,0): at Imu.Tests.Exp2.HiddenTests.C6_SilenceFromLastPacket_AtThreshold()&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.19]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.19]       Expected: WaitingToRetry&#xD;
+[xUnit.net 00:00:00.19]       Actual:   Connected&#xD;
+[xUnit.net 00:00:00.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.19]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(416,0): at Imu.Tests.Exp2.HiddenTests.C6_InvalidPacketDoesNotResetSilence()&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.19]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.19]       Expected: Detecting&#xD;
+[xUnit.net 00:00:00.19]       Actual:   WaitingToRetry&#xD;
+[xUnit.net 00:00:00.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.19]         <TESTSUITE>\tests\Imu.Tests.Exp2.Hidden\HiddenTests.g.cs(80,0): at Imu.Tests.Exp2.HiddenTests.C2_PortsEnumeratedOnceAtScanStart()&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.19]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.19]   Finished:    Imu.Tests.Exp2.Hidden&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5117119+08:00">
+        <Text>[xUnit.net 00:00:00.15]     Imu.Tests.Exp2.HiddenTests.C4_ReadErrorAfterSilentReads [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5137899+08:00">
+        <Text>[xUnit.net 00:00:00.16]     Imu.Tests.Exp2.HiddenTests.C3_DetectWindowOpenOneMsBeforeExpiry [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5140929+08:00">
+        <Text>[xUnit.net 00:00:00.16]     Imu.Tests.Exp2.HiddenTests.C10_NoBytesCarriedAcrossReconnect [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5145789+08:00">
+        <Text>[xUnit.net 00:00:00.16]     Imu.Tests.Exp2.HiddenTests.C1_MultiDigitNamesSortedOrdinally [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5702879+08:00">
+        <Text>[xUnit.net 00:00:00.19]     Imu.Tests.Exp2.HiddenTests.C10_NoBytesCarriedToNextPort [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5703185+08:00">
+        <Text>[xUnit.net 00:00:00.19]     Imu.Tests.Exp2.HiddenTests.C3_DetectWindowExpiresAtThreshold [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5703325+08:00">
+        <Text>[xUnit.net 00:00:00.19]     Imu.Tests.Exp2.HiddenTests.C9_DisposedWhenDetectWindowExpires [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5703455+08:00">
+        <Text>[xUnit.net 00:00:00.19]     Imu.Tests.Exp2.HiddenTests.C6_SilenceFromConnectTime_AtThreshold [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5703629+08:00">
+        <Text>[xUnit.net 00:00:00.19]     Imu.Tests.Exp2.HiddenTests.C9_DisposedByManagerDisposeWhileDetecting [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5710110+08:00">
+        <Text>[xUnit.net 00:00:00.19]     Imu.Tests.Exp2.HiddenTests.C2_PortAddedDuringScanWaitsForNextScan [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5710348+08:00">
+        <Text>[xUnit.net 00:00:00.19]     Imu.Tests.Exp2.HiddenTests.C6_SilenceFromLastPacket_AtThreshold [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5710528+08:00">
+        <Text>[xUnit.net 00:00:00.19]     Imu.Tests.Exp2.HiddenTests.C6_InvalidPacketDoesNotResetSilence [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T17:10:08.5714054+08:00">
+        <Text>[xUnit.net 00:00:00.19]     Imu.Tests.Exp2.HiddenTests.C2_PortsEnumeratedOnceAtScanStart [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

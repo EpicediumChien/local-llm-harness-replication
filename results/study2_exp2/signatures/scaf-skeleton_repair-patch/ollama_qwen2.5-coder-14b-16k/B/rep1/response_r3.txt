@@ -1,0 +1,84 @@
+```csharp
+<<<<<<< SEARCH
+    public ConnectionState State => _state;
+=======
+    public ConnectionState State { get => _state; private set => _state = value; }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    public string? ConnectedPort => _connectedPort;
+=======
+    public string? ConnectedPort { get => _connectedPort; private set => _connectedPort = value; }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    public bool IsWarningVisible => _isWarningVisible;
+=======
+    public bool IsWarningVisible { get => _isWarningVisible; private set => _isWarningVisible = value; }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    private void TryConnect(TimeSpan now)
+=======
+    private void TryConnect(TimeSpan now)
+    {
+        foreach (var portName in _provider.GetPortNames())
+        {
+            var connection = _provider.TryOpen(portName);
+            if (connection != null)
+            {
+                _currentConnection = connection;
+                _connectedPort = portName;
+                _lastPacketTime = now;
+                _state = ConnectionState.Connected;
+                _isWarningVisible = false;
+                return;
+            }
+        }
+
+        _nextTickTime = now + _backoffTime;
+        _backoffTime = Math.Min(_backoffTime * 2, _options.MaxBackoff);
+        _state = ConnectionState.WaitingToRetry;
+        _isWarningVisible = true;
+    }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    private void ReadFromConnection()
+=======
+    private void ReadFromConnection()
+    {
+        try
+        {
+            var data = _currentConnection.ReadAvailable();
+            if (data.Length > 0)
+            {
+                _lastPacketTime = TimeSpan.Zero;
+                _packetAssembler.Feed(data);
+            }
+        }
+        catch (IOException)
+        {
+            _state = ConnectionState.WaitingToRetry;
+            _nextTickTime = TimeSpan.Zero + _backoffTime;
+            _backoffTime = Math.Min(_backoffTime * 2, _options.MaxBackoff);
+            _currentConnection?.Dispose();
+            _currentConnection = null;
+            _isWarningVisible = true;
+        }
+    }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    private void RetryConnection(TimeSpan now)
+=======
+    private void RetryConnection(TimeSpan now)
+    {
+        _state = ConnectionState.Detecting;
+        _nextTickTime = now + _options.DetectWindow;
+        _backoffTime = _options.InitialBackoff;
+        _connectedPort = null;
+        _isWarningVisible = true;
+    }
+>>>>>>> REPLACE
+```

@@ -1,0 +1,10 @@
+```json
+[
+    {
+        "line": null,
+        "severity": "high",
+        "issue": "The provided file contains no implementation of the required types and only a line number placeholder, causing compilation errors and failing to meet the contract.",
+        "fix": "Implement the missing types (ISerialConnection, ISerialPortProvider, ConnectionState enum, ConnectionOptions, ConnectionManager) according to the public API contract, ensuring all methods and properties are defined and the code compiles."
+    }
+]
+```

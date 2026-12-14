@@ -1,0 +1,14 @@
+```csharp
+<<<<<<< SEARCH
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.IO;
+=======
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.IO;
+using Imu.Core; // Add this line to include the namespace
+>>>>>>> REPLACE
+```

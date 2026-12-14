@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Harness-provided project file for generated Imu.Core code (API_Contract.md §1).
+       Identical for both experimental branches; models supply only .cs files. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>Imu.Core</AssemblyName>
+    <RootNamespace>Imu.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

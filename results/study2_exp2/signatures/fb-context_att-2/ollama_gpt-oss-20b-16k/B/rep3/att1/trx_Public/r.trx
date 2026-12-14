@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="3b2c18a5-a00c-4120-a385-a1f8edd0ada1" name="&lt;USER&gt;@&lt;COMPUTER&gt; 2026-11-29 19:14:35" runUser="&lt;COMPUTER&gt;\&lt;USER&gt;" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-29T19:14:35.1731250+08:00" queuing="2026-11-29T19:14:35.1731252+08:00" start="2026-11-29T19:14:34.6156198+08:00" finish="2026-11-29T19:14:35.1764697+08:00" />
+  <TestSettings name="default" id="05682465-1cf5-412c-903b-d7e0b7dc3981">
+    <Deployment runDeploymentRoot="&lt;USER&gt;_&lt;COMPUTER&gt;_2026-11-29_19_14_35" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="aec5a096-800f-4894-ac7e-9799cfd3be58" testId="d6ca43d1-79b5-052b-c57b-9343546a13c9" testName="Imu.Tests.Exp2.PublicTests.C4_OpenFailure_NextPortTriedInSameTick" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0080284" startTime="2026-11-29T19:14:35.0936797+08:00" endTime="2026-11-29T19:14:35.0937018+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aec5a096-800f-4894-ac7e-9799cfd3be58" />
+    <UnitTestResult executionId="aa02a734-b4fd-47c3-aeb9-5a0d790c9673" testId="c081a3b8-42bc-c976-6821-dca1def85c4b" testName="Imu.Tests.Exp2.PublicTests.C4_ReadError_NextPortTriedInSameTick" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0004906" startTime="2026-11-29T19:14:35.0964158+08:00" endTime="2026-11-29T19:14:35.0964158+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa02a734-b4fd-47c3-aeb9-5a0d790c9673" />
+    <UnitTestResult executionId="456102ef-0032-423f-b80d-b500651cb997" testId="bfe69a77-4b33-554e-daaa-8b25be09f76c" testName="Imu.Tests.Exp2.PublicTests.C7_WaitEndsAtBackoff_ScanStartsInSameTick" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0004673" startTime="2026-11-29T19:14:35.0968028+08:00" endTime="2026-11-29T19:14:35.0968028+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="456102ef-0032-423f-b80d-b500651cb997" />
+    <UnitTestResult executionId="a88dc766-abcd-41e9-84ab-a7d16df94b91" testId="b42bcccc-ee4b-6781-30b0-925e9cc27a7f" testName="Imu.Tests.Exp2.PublicTests.C7_BackoffDoublesAfterEachFailedScan" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002342" startTime="2026-11-29T19:14:35.0968222+08:00" endTime="2026-11-29T19:14:35.0968223+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a88dc766-abcd-41e9-84ab-a7d16df94b91" />
+    <UnitTestResult executionId="d831234d-4194-40d9-a245-cc4f253dc4d4" testId="625bed29-2fb2-4610-574e-b18bc0201ff9" testName="Imu.Tests.Exp2.PublicTests.HappyPath_SinglePort_ConnectsAndClearsWarning" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0001493" startTime="2026-11-29T19:14:35.0967517+08:00" endTime="2026-11-29T19:14:35.0967518+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d831234d-4194-40d9-a245-cc4f253dc4d4" />
+    <UnitTestResult executionId="087717b4-6513-40df-8940-dbb61fa09c89" testId="bc9a80b8-2576-07da-dd2d-818959ba71f6" testName="Imu.Tests.Exp2.PublicTests.C1_PortsTriedInAscendingOrdinalOrder" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002416" startTime="2026-11-29T19:14:35.0967746+08:00" endTime="2026-11-29T19:14:35.0967746+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="087717b4-6513-40df-8940-dbb61fa09c89" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.C7_BackoffDoublesAfterEachFailedScan" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="b42bcccc-ee4b-6781-30b0-925e9cc27a7f">
+      <Execution id="a88dc766-abcd-41e9-84ab-a7d16df94b91" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="C7_BackoffDoublesAfterEachFailedScan" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.C7_WaitEndsAtBackoff_ScanStartsInSameTick" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="bfe69a77-4b33-554e-daaa-8b25be09f76c">
+      <Execution id="456102ef-0032-423f-b80d-b500651cb997" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="C7_WaitEndsAtBackoff_ScanStartsInSameTick" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.HappyPath_SinglePort_ConnectsAndClearsWarning" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="625bed29-2fb2-4610-574e-b18bc0201ff9">
+      <Execution id="d831234d-4194-40d9-a245-cc4f253dc4d4" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="HappyPath_SinglePort_ConnectsAndClearsWarning" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.C4_ReadError_NextPortTriedInSameTick" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="c081a3b8-42bc-c976-6821-dca1def85c4b">
+      <Execution id="aa02a734-b4fd-47c3-aeb9-5a0d790c9673" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="C4_ReadError_NextPortTriedInSameTick" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.C1_PortsTriedInAscendingOrdinalOrder" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="bc9a80b8-2576-07da-dd2d-818959ba71f6">
+      <Execution id="087717b4-6513-40df-8940-dbb61fa09c89" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="C1_PortsTriedInAscendingOrdinalOrder" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.C4_OpenFailure_NextPortTriedInSameTick" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="d6ca43d1-79b5-052b-c57b-9343546a13c9">
+      <Execution id="aec5a096-800f-4894-ac7e-9799cfd3be58" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="C4_OpenFailure_NextPortTriedInSameTick" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d6ca43d1-79b5-052b-c57b-9343546a13c9" executionId="aec5a096-800f-4894-ac7e-9799cfd3be58" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c081a3b8-42bc-c976-6821-dca1def85c4b" executionId="aa02a734-b4fd-47c3-aeb9-5a0d790c9673" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bfe69a77-4b33-554e-daaa-8b25be09f76c" executionId="456102ef-0032-423f-b80d-b500651cb997" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b42bcccc-ee4b-6781-30b0-925e9cc27a7f" executionId="a88dc766-abcd-41e9-84ab-a7d16df94b91" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="625bed29-2fb2-4610-574e-b18bc0201ff9" executionId="d831234d-4194-40d9-a245-cc4f253dc4d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bc9a80b8-2576-07da-dd2d-818959ba71f6" executionId="087717b4-6513-40df-8940-dbb61fa09c89" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.05]   Discovering: Imu.Tests.Exp2.Public&#xD;
+[xUnit.net 00:00:00.08]   Discovered:  Imu.Tests.Exp2.Public&#xD;
+[xUnit.net 00:00:00.08]   Starting:    Imu.Tests.Exp2.Public&#xD;
+[xUnit.net 00:00:00.13]   Finished:    Imu.Tests.Exp2.Public&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

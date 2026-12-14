@@ -1,0 +1,4 @@
+{"round": 0, "role": "gen", "model": "ollama:qwen2.5-coder-14b-16k", "wall_s": 102.2394174000001, "input_tokens": 3557, "output_tokens": 715, "reasoning_chars": 0, "finish_reason": "stop", "response_chars": 3692}
+{"round": 1, "role": "gen", "model": "ollama:qwen2.5-coder-14b-16k", "wall_s": 122.68574590000208, "input_tokens": 4659, "output_tokens": 733, "reasoning_chars": 0, "finish_reason": "stop", "response_chars": 3748}
+{"round": 2, "role": "gen", "model": "ollama:qwen2.5-coder-14b-16k", "wall_s": 131.76032750000013, "input_tokens": 5332, "output_tokens": 734, "reasoning_chars": 0, "finish_reason": "stop", "response_chars": 3759}
+{"round": 3, "role": "gen", "model": "ollama:qwen2.5-coder-14b-16k", "wall_s": 119.04603389999829, "input_tokens": 4551, "output_tokens": 743, "reasoning_chars": 0, "finish_reason": "stop", "response_chars": 3803}

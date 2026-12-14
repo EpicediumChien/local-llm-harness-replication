@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="2433e079-ed19-4401-9638-41850a7286be" name="&lt;USER&gt;@&lt;COMPUTER&gt; 2026-11-29 15:22:30" runUser="&lt;COMPUTER&gt;\&lt;USER&gt;" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-29T15:22:30.5120135+08:00" queuing="2026-11-29T15:22:30.5120136+08:00" start="2026-11-29T15:22:29.9088525+08:00" finish="2026-11-29T15:22:30.5156567+08:00" />
+  <TestSettings name="default" id="853c4746-ea01-46de-bea5-9a130d678b9b">
+    <Deployment runDeploymentRoot="&lt;USER&gt;_&lt;COMPUTER&gt;_2026-11-29_15_22_30" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="46196b66-2029-4298-ae42-88755f2e98c3" testId="625bed29-2fb2-4610-574e-b18bc0201ff9" testName="Imu.Tests.Exp2.PublicTests.HappyPath_SinglePort_ConnectsAndClearsWarning" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0001691" startTime="2026-11-29T15:22:30.4285013+08:00" endTime="2026-11-29T15:22:30.4285013+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="46196b66-2029-4298-ae42-88755f2e98c3" />
+    <UnitTestResult executionId="72ec43b0-6047-454b-9032-dac2bc35003d" testId="bfe69a77-4b33-554e-daaa-8b25be09f76c" testName="Imu.Tests.Exp2.PublicTests.C7_WaitEndsAtBackoff_ScanStartsInSameTick" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0002884" startTime="2026-11-29T15:22:30.4292959+08:00" endTime="2026-11-29T15:22:30.4292959+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="72ec43b0-6047-454b-9032-dac2bc35003d">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: WaitingToRetry&#xD;
+Actual:   Detecting</Message>
+          <StackTrace>   at Imu.Tests.Exp2.PublicTests.C7_WaitEndsAtBackoff_ScanStartsInSameTick() in <TESTSUITE>\tests\Imu.Tests.Exp2.Public\PublicTests.g.cs:line 102&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="59c664a0-a847-43ad-bda6-9a91a0bb9130" testId="b42bcccc-ee4b-6781-30b0-925e9cc27a7f" testName="Imu.Tests.Exp2.PublicTests.C7_BackoffDoublesAfterEachFailedScan" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0003163" startTime="2026-11-29T15:22:30.4295666+08:00" endTime="2026-11-29T15:22:30.4295667+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="59c664a0-a847-43ad-bda6-9a91a0bb9130">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: WaitingToRetry&#xD;
+Actual:   Detecting</Message>
+          <StackTrace>   at Imu.Tests.Exp2.PublicTests.C7_BackoffDoublesAfterEachFailedScan() in <TESTSUITE>\tests\Imu.Tests.Exp2.Public\PublicTests.g.cs:line 132&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ce61ce9b-3015-4269-b3cf-4002f6f7161c" testId="c081a3b8-42bc-c976-6821-dca1def85c4b" testName="Imu.Tests.Exp2.PublicTests.C4_ReadError_NextPortTriedInSameTick" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0016586" startTime="2026-11-29T15:22:30.4281146+08:00" endTime="2026-11-29T15:22:30.4281149+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce61ce9b-3015-4269-b3cf-4002f6f7161c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+              ↓ (pos 3)&#xD;
+Expected: "COM2"&#xD;
+Actual:   "COM1"&#xD;
+              ↑ (pos 3)</Message>
+          <StackTrace>   at Imu.Tests.Exp2.PublicTests.C4_ReadError_NextPortTriedInSameTick() in <TESTSUITE>\tests\Imu.Tests.Exp2.Public\PublicTests.g.cs:line 85&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8bee001f-426c-4cda-9a68-4069fa258f72" testId="bc9a80b8-2576-07da-dd2d-818959ba71f6" testName="Imu.Tests.Exp2.PublicTests.C1_PortsTriedInAscendingOrdinalOrder" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0012187" startTime="2026-11-29T15:22:30.4290051+08:00" endTime="2026-11-29T15:22:30.4290052+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8bee001f-426c-4cda-9a68-4069fa258f72">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: Detecting&#xD;
+Actual:   Connected</Message>
+          <StackTrace>   at Imu.Tests.Exp2.PublicTests.C1_PortsTriedInAscendingOrdinalOrder() in <TESTSUITE>\tests\Imu.Tests.Exp2.Public\PublicTests.g.cs:line 42&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="74667216-8cfa-45e2-9b0f-fe7b3de15a43" testId="d6ca43d1-79b5-052b-c57b-9343546a13c9" testName="Imu.Tests.Exp2.PublicTests.C4_OpenFailure_NextPortTriedInSameTick" computerName="&lt;COMPUTER&gt;" duration="00:00:00.0073951" startTime="2026-11-29T15:22:30.4160525+08:00" endTime="2026-11-29T15:22:30.4160763+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="74667216-8cfa-45e2-9b0f-fe7b3de15a43" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.C7_BackoffDoublesAfterEachFailedScan" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="b42bcccc-ee4b-6781-30b0-925e9cc27a7f">
+      <Execution id="59c664a0-a847-43ad-bda6-9a91a0bb9130" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="C7_BackoffDoublesAfterEachFailedScan" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.C7_WaitEndsAtBackoff_ScanStartsInSameTick" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="bfe69a77-4b33-554e-daaa-8b25be09f76c">
+      <Execution id="72ec43b0-6047-454b-9032-dac2bc35003d" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="C7_WaitEndsAtBackoff_ScanStartsInSameTick" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.HappyPath_SinglePort_ConnectsAndClearsWarning" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="625bed29-2fb2-4610-574e-b18bc0201ff9">
+      <Execution id="46196b66-2029-4298-ae42-88755f2e98c3" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="HappyPath_SinglePort_ConnectsAndClearsWarning" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.C4_ReadError_NextPortTriedInSameTick" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="c081a3b8-42bc-c976-6821-dca1def85c4b">
+      <Execution id="ce61ce9b-3015-4269-b3cf-4002f6f7161c" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="C4_ReadError_NextPortTriedInSameTick" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.C1_PortsTriedInAscendingOrdinalOrder" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="bc9a80b8-2576-07da-dd2d-818959ba71f6">
+      <Execution id="8bee001f-426c-4cda-9a68-4069fa258f72" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="C1_PortsTriedInAscendingOrdinalOrder" />
+    </UnitTest>
+    <UnitTest name="Imu.Tests.Exp2.PublicTests.C4_OpenFailure_NextPortTriedInSameTick" storage="<HOME>\appdata\local\temp\imuts-run\bin\imu.tests.exp2.public\debug\imu.tests.exp2.public.dll" id="d6ca43d1-79b5-052b-c57b-9343546a13c9">
+      <Execution id="74667216-8cfa-45e2-9b0f-fe7b3de15a43" />
+      <TestMethod codeBase="<HOME>\AppData\Local\Temp\imuts-run\bin\Imu.Tests.Exp2.Public\debug\Imu.Tests.Exp2.Public.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Imu.Tests.Exp2.PublicTests" name="C4_OpenFailure_NextPortTriedInSameTick" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="625bed29-2fb2-4610-574e-b18bc0201ff9" executionId="46196b66-2029-4298-ae42-88755f2e98c3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bfe69a77-4b33-554e-daaa-8b25be09f76c" executionId="72ec43b0-6047-454b-9032-dac2bc35003d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b42bcccc-ee4b-6781-30b0-925e9cc27a7f" executionId="59c664a0-a847-43ad-bda6-9a91a0bb9130" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c081a3b8-42bc-c976-6821-dca1def85c4b" executionId="ce61ce9b-3015-4269-b3cf-4002f6f7161c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bc9a80b8-2576-07da-dd2d-818959ba71f6" executionId="8bee001f-426c-4cda-9a68-4069fa258f72" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6ca43d1-79b5-052b-c57b-9343546a13c9" executionId="74667216-8cfa-45e2-9b0f-fe7b3de15a43" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="6" executed="6" passed="2" failed="4" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: Imu.Tests.Exp2.Public&#xD;
+[xUnit.net 00:00:00.09]   Discovered:  Imu.Tests.Exp2.Public&#xD;
+[xUnit.net 00:00:00.09]   Starting:    Imu.Tests.Exp2.Public&#xD;
+[xUnit.net 00:00:00.14]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:00.14]                     ↓ (pos 3)&#xD;
+[xUnit.net 00:00:00.14]       Expected: "COM2"&#xD;
+[xUnit.net 00:00:00.14]       Actual:   "COM1"&#xD;
+[xUnit.net 00:00:00.14]                     ↑ (pos 3)&#xD;
+[xUnit.net 00:00:00.14]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.14]         <TESTSUITE>\tests\Imu.Tests.Exp2.Public\PublicTests.g.cs(85,0): at Imu.Tests.Exp2.PublicTests.C4_ReadError_NextPortTriedInSameTick()&#xD;
+[xUnit.net 00:00:00.14]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.14]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.15]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.15]       Expected: Detecting&#xD;
+[xUnit.net 00:00:00.15]       Actual:   Connected&#xD;
+[xUnit.net 00:00:00.15]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.15]         <TESTSUITE>\tests\Imu.Tests.Exp2.Public\PublicTests.g.cs(42,0): at Imu.Tests.Exp2.PublicTests.C1_PortsTriedInAscendingOrdinalOrder()&#xD;
+[xUnit.net 00:00:00.15]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.15]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.15]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.15]       Expected: WaitingToRetry&#xD;
+[xUnit.net 00:00:00.15]       Actual:   Detecting&#xD;
+[xUnit.net 00:00:00.15]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.15]         <TESTSUITE>\tests\Imu.Tests.Exp2.Public\PublicTests.g.cs(102,0): at Imu.Tests.Exp2.PublicTests.C7_WaitEndsAtBackoff_ScanStartsInSameTick()&#xD;
+[xUnit.net 00:00:00.15]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.15]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.15]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.15]       Expected: WaitingToRetry&#xD;
+[xUnit.net 00:00:00.15]       Actual:   Detecting&#xD;
+[xUnit.net 00:00:00.15]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.15]         <TESTSUITE>\tests\Imu.Tests.Exp2.Public\PublicTests.g.cs(132,0): at Imu.Tests.Exp2.PublicTests.C7_BackoffDoublesAfterEachFailedScan()&#xD;
+[xUnit.net 00:00:00.15]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.15]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.15]   Finished:    Imu.Tests.Exp2.Public&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T15:22:30.4260666+08:00">
+        <Text>[xUnit.net 00:00:00.14]     Imu.Tests.Exp2.PublicTests.C4_ReadError_NextPortTriedInSameTick [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T15:22:30.4288129+08:00">
+        <Text>[xUnit.net 00:00:00.15]     Imu.Tests.Exp2.PublicTests.C1_PortsTriedInAscendingOrdinalOrder [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T15:22:30.4291564+08:00">
+        <Text>[xUnit.net 00:00:00.15]     Imu.Tests.Exp2.PublicTests.C7_WaitEndsAtBackoff_ScanStartsInSameTick [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="&lt;COMPUTER&gt;" outcome="Error" timestamp="2026-11-29T15:22:30.4293998+08:00">
+        <Text>[xUnit.net 00:00:00.15]     Imu.Tests.Exp2.PublicTests.C7_BackoffDoublesAfterEachFailedScan [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

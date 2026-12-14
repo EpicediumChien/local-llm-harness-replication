@@ -1,0 +1,428 @@
+### Requirements
+# IMU Connection Manager: Requirements Specification
+
+A device-side library that finds an IMU on a serial port, keeps the connection
+alive, and tells the UI when data is not live. All time and I/O are injected so
+the logic can be tested without hardware, threads, or a real clock.
+
+## 1. Background
+
+The IMU streams 11-byte packets (header 0x55) over a virtual COM port at 9600
+baud. Packet validation and stream assembly already exist in `Imu.Core`:
+
+- `PacketValidator.IsValidChecksum(byte[] packet)` (checksum check)
+- `PacketAssembler` (feeds raw bytes, raises `PacketReceived(byte[])` for each
+  complete, checksum-valid 11-byte packet)
+
+Use them as they are; do not re-implement them.
+
+## 2. Functional requirements
+
+### FR6: Automatic port detection
+- The program must not assume a port name. It enumerates the available serial
+  port names and tries them to find the one carrying IMU data.
+- A port is the IMU port if a valid packet is received from it within the
+  detection window (default 2 seconds) after it was opened.
+- The first port that qualifies is used. If no port qualifies, the program is
+  not connected.
+- A port that cannot be opened, or fails while being listened to, is not the IMU port.
+
+### FR7: Automatic reconnection
+- While connected, the connection is considered lost if reading throws an
+  I/O error (device removed) or if no valid packet arrives for the silence
+  timeout (default 3 seconds).
+- After a loss, or after a detection attempt that finds nothing, the program
+  waits and then runs detection again. The wait starts at 1 second and doubles
+  after each consecutive failed attempt, up to a maximum of 10 seconds.
+- Once data is flowing again, normal operation resumes.
+
+### FR8: Not-connected warning
+- Whenever the program is not currently receiving data from a connected port,
+  the UI must be told to show a warning. The warning is cleared when connected.
+- The state of the connection must be observable at any time.
+
+## 3. Non-functional requirements
+- No threads, timers, `DateTime`, `Stopwatch`, or `Thread.Sleep`. Time enters
+  only through the `now` argument of `Tick`.
+- Serial resources must be released when no longer needed.
+
+### API contract
+# Connection Manager: Public API Contract (FR6-FR8)
+
+## Rules
+
+- All types live in namespace `Imu.Core`, in the same class library as `PacketValidator` and `PacketAssembler`, targeting .NET 10.
+- Public members must match the signatures below exactly. Additional private/internal members are allowed.
+
+```csharp
+namespace Imu.Core;
+
+public interface ISerialConnection : IDisposable
+{
+    // Bytes received since the previous call (empty array if none).
+    // Throws System.IO.IOException if the device has been removed.
+    byte[] ReadAvailable();
+}
+
+public interface ISerialPortProvider
+{
+    IReadOnlyList<string> GetPortNames();
+    // Opens the port at 9600 baud; returns null if it cannot be opened (e.g. busy).
+    ISerialConnection? TryOpen(string portName);
+}
+
+public enum ConnectionState { NotStarted, Detecting, Connected, WaitingToRetry }
+
+public sealed class ConnectionOptions
+{
+    public TimeSpan DetectWindow { get; init; } = TimeSpan.FromSeconds(2);
+    public TimeSpan SilenceTimeout { get; init; } = TimeSpan.FromSeconds(3);
+    public TimeSpan InitialBackoff { get; init; } = TimeSpan.FromSeconds(1);
+    public TimeSpan MaxBackoff { get; init; } = TimeSpan.FromSeconds(10);
+}
+
+public sealed class ConnectionManager : IDisposable
+{
+    public ConnectionManager(ISerialPortProvider provider, ConnectionOptions? options = null);
+    public ConnectionState State { get; }       // NotStarted until the first Tick
+    public string? ConnectedPort { get; }       // null unless State is Connected
+    public bool IsWarningVisible { get; }       // FR8
+    public event Action<byte[]>? PacketReceived; // each valid 11-byte packet, once Connected
+    public void Tick(TimeSpan now);              // now: monotonic, non-decreasing
+    public void Dispose();
+}
+```
+
+---
+
+
+### Existing code in the project (correct; do not review it)
+```csharp
+using System;
+
+namespace Imu.Core;
+
+public static class PacketValidator
+{
+    public static bool IsValidChecksum(byte[] packet)
+    {
+        int sum = 0;
+        for (int i = 0; i < 10; i++) sum += packet[i];
+        return (sum & 0xFF) == packet[10];
+    }
+}
+
+public sealed class PacketAssembler
+{
+    private const int PacketLength = 11;
+    private readonly byte[] _buffer = new byte[PacketLength];
+    private int _count;
+
+    public event Action<byte[]>? PacketReceived;
+
+    public void Feed(byte[] data)
+    {
+        foreach (byte b in data)
+        {
+            if (_count == 0 && b != 0x55) continue;
+            _buffer[_count++] = b;
+            if (_count < PacketLength) continue;
+            _count = 0;
+            if (!PacketValidator.IsValidChecksum(_buffer)) continue;
+            PacketReceived?.Invoke((byte[])_buffer.Clone());
+        }
+    }
+}
+
+```
+
+### Code to review (line numbers added)
+```csharp
+   1  using System;
+   2  using System.Collections.Generic;
+   3  using System.IO;
+   4  using System.Linq;
+   5  
+   6  namespace Imu.Core;
+   7  
+   8  /// <summary>
+   9  /// Serial connection that can be read in a polling fashion.
+  10  /// </summary>
+  11  public interface ISerialConnection : IDisposable
+  12  {
+  13      /// <summary>
+  14      /// Returns all bytes that have arrived since the last call.
+  15      /// Throws <see cref="IOException"/> if the device has been removed.
+  16      /// </summary>
+  17      byte[] ReadAvailable();
+  18  }
+  19  
+  20  /// <summary>
+  21  /// Provides serial port names and attempts to open them.
+  22  /// </summary>
+  23  public interface ISerialPortProvider
+  24  {
+  25      IReadOnlyList<string> GetPortNames();
+  26  
+  27      /// <summary>
+  28      /// Tries to open the specified port at 9600 baud.
+  29      /// Returns <c>null</c> if the port cannot be opened (e.g. busy).
+  30      /// </summary>
+  31      ISerialConnection? TryOpen(string portName);
+  32  }
+  33  
+  34  public enum ConnectionState { NotStarted, Detecting, Connected, WaitingToRetry }
+  35  
+  36  public sealed class ConnectionOptions
+  37  {
+  38      public TimeSpan DetectWindow { get; init; } = TimeSpan.FromSeconds(2);
+  39      public TimeSpan SilenceTimeout { get; init; } = TimeSpan.FromSeconds(3);
+  40      public TimeSpan InitialBackoff { get; init; } = TimeSpan.FromSeconds(1);
+  41      public TimeSpan MaxBackoff { get; init; } = TimeSpan.FromSeconds(10);
+  42  }
+  43  
+  44  /// <summary>
+  45  /// Manages detection, connection, and reconnection of an IMU over a serial port.
+  46  /// </summary>
+  47  public sealed class ConnectionManager : IDisposable
+  48  {
+  49      private readonly ISerialPortProvider _provider;
+  50      private readonly ConnectionOptions _options;
+  51      private readonly PacketAssembler _assembler = new();
+  52  
+  53      private ConnectionState _state = ConnectionState.NotStarted;
+  54      private string? _connectedPortName;
+  55      private ISerialConnection? _connection;
+  56      private TimeSpan? _detectionStart;
+  57      private TimeSpan? _waitingUntil;
+  58      private TimeSpan _currentBackoff;
+  59      private readonly List<string> _portNames = new();
+  60      private int _currentPortIndex;
+  61      private string? _currentPortName;
+  62      private bool _portListReady;
+  63      private TimeSpan _lastPacketTime;
+  64      private TimeSpan _currentTime;
+  65      private bool _isWarningVisible;
+  66      private bool _disposed;
+  67  
+  68      public ConnectionManager(ISerialPortProvider provider, ConnectionOptions? options = null)
+  69      {
+  70          _provider = provider ?? throw new ArgumentNullException(nameof(provider));
+  71          _options = options ?? new ConnectionOptions();
+  72          _currentBackoff = _options.InitialBackoff;
+  73          _assembler.PacketReceived += OnAssemblerPacketReceived;
+  74      }
+  75  
+  76      public ConnectionState State => _state;
+  77      public string? ConnectedPort => _connectedPortName;
+  78      public bool IsWarningVisible => _isWarningVisible;
+  79  
+  80      public event Action<byte[]>? PacketReceived;
+  81  
+  82      /// <summary>
+  83      /// Advances the state machine.  <paramref name="now"/> is a monotonic time
+  84      /// that never decreases.
+  85      /// </summary>
+  86      public void Tick(TimeSpan now)
+  87      {
+  88          if (_disposed) throw new ObjectDisposedException(nameof(ConnectionManager));
+  89          _currentTime = now;
+  90  
+  91          // State machine
+  92          switch (_state)
+  93          {
+  94              case ConnectionState.NotStarted:
+  95                  StartDetection();
+  96                  break;
+  97  
+  98              case ConnectionState.Detecting:
+  99                  HandleDetection(now);
+ 100                  break;
+ 101  
+ 102              case ConnectionState.Connected:
+ 103                  HandleConnected(now);
+ 104                  break;
+ 105  
+ 106              case ConnectionState.WaitingToRetry:
+ 107                  HandleWaiting(now);
+ 108                  break;
+ 109          }
+ 110  
+ 111          // After state machine actions, evaluate warning visibility
+ 112          // Warning is shown when not connected or silent.
+ 113          if (_state == ConnectionState.Connected)
+ 114          {
+ 115              if (_lastPacketTime == default || now - _lastPacketTime > _options.SilenceTimeout)
+ 116              {
+ 117                  // Treat silence as connection loss
+ 118                  CloseConnection();
+ 119                  TransitionToWaiting(now);
+ 120              }
+ 121          }
+ 122          _isWarningVisible = _state != ConnectionState.Connected;
+ 123      }
+ 124  
+ 125      public void Dispose()
+ 126      {
+ 127          if (_disposed) return;
+ 128          _disposed = true;
+ 129          CloseConnection();
+ 130          _assembler.PacketReceived -= OnAssemblerPacketReceived;
+ 131      }
+ 132  
+ 133      #region Private Helpers
+ 134  
+ 135      private void StartDetection()
+ 136      {
+ 137          _state = ConnectionState.Detecting;
+ 138          _currentBackoff = _options.InitialBackoff;
+ 139          _waitingUntil = null;
+ 140          _portListReady = false;
+ 141          _currentPortIndex = 0;
+ 142          _connectedPortName = null;
+ 143          _lastPacketTime = default;
+ 144          _detectionStart = null;
+ 145          _currentPortName = null;
+ 146          _connection = null;
+ 147      }
+ 148  
+ 149      private void HandleDetection(TimeSpan now)
+ 150      {
+ 151          // Ensure port list is loaded
+ 152          if (!_portListReady)
+ 153          {
+ 154              _portNames.Clear();
+ 155              foreach (var n in _provider.GetPortNames())
+ 156                  _portNames.Add(n);
+ 157              _portListReady = true;
+ 158              _currentPortIndex = 0;
+ 159          }
+ 160  
+ 161          // If no connection yet, try to open next port
+ 162          if (_connection == null)
+ 163          {
+ 164              if (_currentPortIndex >= _portNames.Count)
+ 165              {
+ 166                  // No ports left to try in this detection cycle
+ 167                  TransitionToWaiting(now);
+ 168                  return;
+ 169              }
+ 170  
+ 171              _currentPortName = _portNames[_currentPortIndex];
+ 172              var conn = _provider.TryOpen(_currentPortName);
+ 173              if (conn == null)
+ 174              {
+ 175                  // Failed to open; move to next port
+ 176                  _currentPortIndex++;
+ 177                  return;
+ 178              }
+ 179  
+ 180              _connection = conn;
+ 181              _detectionStart = now;
+ 182          }
+ 183  
+ 184          // Read from the open connection
+ 185          ReadAndFeed(now);
+ 186  
+ 187          // Check detection window expiry
+ 188          if (_detectionStart.HasValue &&
+ 189              now - _detectionStart.Value > _options.DetectWindow)
+ 190          {
+ 191              // This port failed detection; close and try next
+ 192              CloseConnection();
+ 193              _currentPortIndex++;
+ 194          }
+ 195      }
+ 196  
+ 197      private void HandleConnected(TimeSpan now)
+ 198      {
+ 199          // Read and feed data
+ 200          ReadAndFeed(now);
+ 201      }
+ 202  
+ 203      private void HandleWaiting(TimeSpan now)
+ 204      {
+ 205          if (_waitingUntil.HasValue && now >= _waitingUntil.Value)
+ 206          {
+ 207              // Restart detection after backoff
+ 208              StartDetection();
+ 209          }
+ 210      }
+ 211  
+ 212      private void ReadAndFeed(TimeSpan now)
+ 213      {
+ 214          if (_connection == null) return;
+ 215  
+ 216          try
+ 217          {
+ 218              var data = _connection.ReadAvailable();
+ 219              if (data.Length > 0)
+ 220                  _assembler.Feed(data);
+ 221          }
+ 222          catch (IOException)
+ 223          {
+ 224              // I/O error indicates loss or port removal
+ 225              if (_state == ConnectionState.Connected)
+ 226              {
+ 227                  CloseConnection();
+ 228                  TransitionToWaiting(now);
+ 229              }
+ 230              else if (_state == ConnectionState.Detecting)
+ 231              {
+ 232                  CloseConnection();
+ 233                  // Continue to next port without backoff
+ 234                  _currentPortIndex++;
+ 235              }
+ 236          }
+ 237      }
+ 238  
+ 239      private void CloseConnection()
+ 240      {
+ 241          if (_connection != null)
+ 242          {
+ 243              try { _connection.Dispose(); } catch { }
+ 244              _connection = null;
+ 245          }
+ 246          _connectedPortName = null;
+ 247          _detectionStart = null;
+ 248          _currentPortName = null;
+ 249      }
+ 250  
+ 251      private void TransitionToWaiting(TimeSpan now)
+ 252      {
+ 253          _state = ConnectionState.WaitingToRetry;
+ 254          _waitingUntil = now + _currentBackoff;
+ 255          // Double backoff for next failure
+ 256          var doubled = TimeSpan.FromTicks(_currentBackoff.Ticks * 2);
+ 257          _currentBackoff = TimeSpan.FromTicks(Math.Min(doubled.Ticks, _options.MaxBackoff.Ticks));
+ 258          CloseConnection();
+ 259          _portListReady = false;
+ 260          _currentPortIndex = 0;
+ 261          _connectedPortName = null;
+ 262          _lastPacketTime = default;
+ 263      }
+ 264  
+ 265      private void OnAssemblerPacketReceived(byte[] packet)
+ 266      {
+ 267          // Called synchronously during Feed()
+ 268          if (_state == ConnectionState.Connected)
+ 269          {
+ 270              _lastPacketTime = _currentTime;
+ 271              PacketReceived?.Invoke(packet);
+ 272          }
+ 273          else if (_state == ConnectionState.Detecting && _connection != null)
+ 274          {
+ 275              // Packet during detection = success
+ 276              _state = ConnectionState.Connected;
+ 277              _connectedPortName = _currentPortName;
+ 278              _lastPacketTime = _currentTime;
+ 279              // Reset backoff after successful detection
+ 280              _currentBackoff = _options.InitialBackoff;
+ 281          }
+ 282      }
+ 283  
+ 284      #endregion
+ 285  }
+```
+
+Review the code now and answer with the JSON array only.

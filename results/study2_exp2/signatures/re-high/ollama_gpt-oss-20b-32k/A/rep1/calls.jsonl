@@ -1,0 +1,4 @@
+{"round": 0, "role": "gen", "model": "ollama:gpt-oss-20b-32k", "wall_s": 1229.6543974999804, "input_tokens": 1337, "output_tokens": 28000, "reasoning_chars": 130738, "finish_reason": "length", "response_chars": 0}
+{"round": 1, "role": "gen", "model": "ollama:gpt-oss-20b-32k", "wall_s": 1236.9734315000242, "input_tokens": 1430, "output_tokens": 27536, "reasoning_chars": 124446, "finish_reason": "stop", "response_chars": 5766}
+{"round": 2, "role": "gen", "model": "ollama:gpt-oss-20b-32k", "wall_s": 1270.681641699979, "input_tokens": 2828, "output_tokens": 28000, "reasoning_chars": 130019, "finish_reason": "length", "response_chars": 0}
+{"round": 3, "role": "gen", "model": "ollama:gpt-oss-20b-32k", "wall_s": 1277.418567200075, "input_tokens": 1430, "output_tokens": 28000, "reasoning_chars": 134380, "finish_reason": "length", "response_chars": 0}

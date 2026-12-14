@@ -1,0 +1,731 @@
+### Requirements
+# IMU Connection Manager: Requirements Specification
+
+A device-side library that finds an IMU on a serial port, keeps the connection
+alive, and tells the UI when data is not live. All time and I/O are injected so
+the logic can be tested without hardware, threads, or a real clock.
+
+## 1. Background
+
+The IMU streams 11-byte packets (header 0x55) over a virtual COM port at 9600
+baud. Packet validation and stream assembly already exist in `Imu.Core`:
+
+- `PacketValidator.IsValidChecksum(byte[] packet)` (checksum check)
+- `PacketAssembler` (feeds raw bytes, raises `PacketReceived(byte[])` for each
+  complete, checksum-valid 11-byte packet)
+
+Use them as they are; do not re-implement them.
+
+## 2. Functional requirements
+
+### FR6: Automatic port detection
+- The program must not assume a port name. It enumerates the available serial
+  port names and tries them to find the one carrying IMU data.
+- A port is the IMU port if a valid packet is received from it within the
+  detection window (default 2 seconds) after it was opened.
+- The first port that qualifies is used. If no port qualifies, the program is
+  not connected.
+- A port that cannot be opened, or fails while being listened to, is not the IMU port.
+
+### FR7: Automatic reconnection
+- While connected, the connection is considered lost if reading throws an
+  I/O error (device removed) or if no valid packet arrives for the silence
+  timeout (default 3 seconds).
+- After a loss, or after a detection attempt that finds nothing, the program
+  waits and then runs detection again. The wait starts at 1 second and doubles
+  after each consecutive failed attempt, up to a maximum of 10 seconds.
+- Once data is flowing again, normal operation resumes.
+
+### FR8: Not-connected warning
+- Whenever the program is not currently receiving data from a connected port,
+  the UI must be told to show a warning. The warning is cleared when connected.
+- The state of the connection must be observable at any time.
+
+## 3. Non-functional requirements
+- No threads, timers, `DateTime`, `Stopwatch`, or `Thread.Sleep`. Time enters
+  only through the `now` argument of `Tick`.
+- Serial resources must be released when no longer needed.
+
+### API contract
+# Connection Manager: Public API Contract (FR6-FR8)
+
+## Rules
+
+- All types live in namespace `Imu.Core`, in the same class library as `PacketValidator` and `PacketAssembler`, targeting .NET 10.
+- Public members must match the signatures below exactly. Additional private/internal members are allowed.
+
+```csharp
+namespace Imu.Core;
+
+public interface ISerialConnection : IDisposable
+{
+    // Bytes received since the previous call (empty array if none).
+    // Throws System.IO.IOException if the device has been removed.
+    byte[] ReadAvailable();
+}
+
+public interface ISerialPortProvider
+{
+    IReadOnlyList<string> GetPortNames();
+    // Opens the port at 9600 baud; returns null if it cannot be opened (e.g. busy).
+    ISerialConnection? TryOpen(string portName);
+}
+
+public enum ConnectionState { NotStarted, Detecting, Connected, WaitingToRetry }
+
+public sealed class ConnectionOptions
+{
+    public TimeSpan DetectWindow { get; init; } = TimeSpan.FromSeconds(2);
+    public TimeSpan SilenceTimeout { get; init; } = TimeSpan.FromSeconds(3);
+    public TimeSpan InitialBackoff { get; init; } = TimeSpan.FromSeconds(1);
+    public TimeSpan MaxBackoff { get; init; } = TimeSpan.FromSeconds(10);
+}
+
+public sealed class ConnectionManager : IDisposable
+{
+    public ConnectionManager(ISerialPortProvider provider, ConnectionOptions? options = null);
+    public ConnectionState State { get; }       // NotStarted until the first Tick
+    public string? ConnectedPort { get; }       // null unless State is Connected
+    public bool IsWarningVisible { get; }       // FR8
+    public event Action<byte[]>? PacketReceived; // each valid 11-byte packet, once Connected
+    public void Tick(TimeSpan now);              // now: monotonic, non-decreasing
+    public void Dispose();
+}
+```
+
+---
+
+
+### Existing code (already in the project as a separate file; use it as it is, do not repeat or modify it)
+```csharp
+using System;
+
+namespace Imu.Core;
+
+public static class PacketValidator
+{
+    public static bool IsValidChecksum(byte[] packet)
+    {
+        int sum = 0;
+        for (int i = 0; i < 10; i++) sum += packet[i];
+        return (sum & 0xFF) == packet[10];
+    }
+}
+
+public sealed class PacketAssembler
+{
+    private const int PacketLength = 11;
+    private readonly byte[] _buffer = new byte[PacketLength];
+    private int _count;
+
+    public event Action<byte[]>? PacketReceived;
+
+    public void Feed(byte[] data)
+    {
+        foreach (byte b in data)
+        {
+            if (_count == 0 && b != 0x55) continue;
+            _buffer[_count++] = b;
+            if (_count < PacketLength) continue;
+            _count = 0;
+            if (!PacketValidator.IsValidChecksum(_buffer)) continue;
+            PacketReceived?.Invoke((byte[])_buffer.Clone());
+        }
+    }
+}
+
+```
+
+### Example tests (these show expected behavior; your code must satisfy them, and will also be checked against additional unseen tests)
+```csharp
+// ===== Fakes.cs =====
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Imu.Core;
+
+namespace Imu.Tests.Exp2;
+
+public static class Bytes
+{
+    public static byte[] FromHex(string hex) =>
+        hex.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(h => Convert.ToByte(h, 16)).ToArray();
+}
+
+// Each ReadAvailable consumes one script entry: hex bytes ("" = nothing received),
+// or "IOException". Once the script is exhausted it returns no bytes.
+public sealed class FakeConnection : ISerialConnection
+{
+    public const string IOError = "IOException";
+    private readonly Queue<string> _reads;
+
+    public FakeConnection(params string[] reads) => _reads = new Queue<string>(reads);
+
+    public byte[] ReadAvailable()
+    {
+        if (_reads.Count == 0) return Array.Empty<byte>();
+        string read = _reads.Dequeue();
+        if (read == IOError) throw new IOException("device removed");
+        return Bytes.FromHex(read);
+    }
+
+    public void Dispose() { }
+}
+
+// TryOpen returns the next result queued for that port, or null when none is queued.
+public sealed class FakePortProvider : ISerialPortProvider
+{
+    private readonly Dictionary<string, Queue<ISerialConnection?>> _opens = new(StringComparer.Ordinal);
+    private string[] _ports;
+
+    public FakePortProvider(params string[] ports) => _ports = ports;
+
+    public void SetPorts(params string[] ports) => _ports = ports;
+
+    public void QueueOpen(string port, ISerialConnection? result)
+    {
+        if (!_opens.TryGetValue(port, out var queue)) _opens[port] = queue = new Queue<ISerialConnection?>();
+        queue.Enqueue(result);
+    }
+
+    public IReadOnlyList<string> GetPortNames() => _ports.ToArray();
+
+    public ISerialConnection? TryOpen(string portName) =>
+        _opens.TryGetValue(portName, out var queue) && queue.Count > 0 ? queue.Dequeue() : null;
+}
+
+
+// ===== PublicTests.g.cs =====
+using System;
+using System.Collections.Generic;
+using Imu.Core;
+using Xunit;
+
+namespace Imu.Tests.Exp2;
+
+public class PublicTests
+{
+    [Fact, Trait("Decision", "HappyPath")]
+    public void HappyPath_SinglePort_ConnectsAndClearsWarning()
+    {
+        var c0 = new FakeConnection("55 51 FD FF FC FF FC 07 D4 0A 7E");
+        var provider = new FakePortProvider("COM1");
+        provider.QueueOpen("COM1", c0);
+        var manager = new ConnectionManager(provider);
+        Assert.Equal(ConnectionState.NotStarted, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(100));
+        Assert.Equal(ConnectionState.Connected, manager.State);
+        Assert.Equal("COM1", manager.ConnectedPort);
+        Assert.False(manager.IsWarningVisible);
+    }
+
+    [Fact, Trait("Decision", "C1")]
+    public void C1_PortsTriedInAscendingOrdinalOrder()
+    {
+        var c0 = new FakeConnection();
+        var c1 = new FakeConnection("55 53 52 00 DC FF A8 DE FB 46 9C");
+        var provider = new FakePortProvider("COM10", "COM2", "COM1");
+        provider.QueueOpen("COM1", c0);
+        provider.QueueOpen("COM10", c1);
+        var manager = new ConnectionManager(provider);
+        Assert.Equal(ConnectionState.NotStarted, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(0));
+        Assert.Equal(ConnectionState.Detecting, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(2500));
+        Assert.Equal(ConnectionState.Connected, manager.State);
+        Assert.Equal("COM10", manager.ConnectedPort);
+        Assert.False(manager.IsWarningVisible);
+    }
+
+    [Fact, Trait("Decision", "C4")]
+    public void C4_OpenFailure_NextPortTriedInSameTick()
+    {
+        var c0 = new FakeConnection("55 52 02 00 00 00 00 00 DE 0A 91");
+        var provider = new FakePortProvider("COM1", "COM2");
+        provider.QueueOpen("COM1", null);
+        provider.QueueOpen("COM2", c0);
+        var manager = new ConnectionManager(provider);
+        Assert.Equal(ConnectionState.NotStarted, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(100));
+        Assert.Equal(ConnectionState.Connected, manager.State);
+        Assert.Equal("COM2", manager.ConnectedPort);
+        Assert.False(manager.IsWarningVisible);
+    }
+
+    [Fact, Trait("Decision", "C4")]
+    public void C4_ReadError_NextPortTriedInSameTick()
+    {
+        var c0 = new FakeConnection("IOException");
+        var c1 = new FakeConnection("55 53 52 00 DC FF A8 DE FB 46 9C");
+        var provider = new FakePortProvider("COM1", "COM2");
+        provider.QueueOpen("COM1", c0);
+        provider.QueueOpen("COM2", c1);
+        var manager = new ConnectionManager(provider);
+        Assert.Equal(ConnectionState.NotStarted, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(100));
+        Assert.Equal(ConnectionState.Connected, manager.State);
+        Assert.Equal("COM2", manager.ConnectedPort);
+        Assert.False(manager.IsWarningVisible);
+    }
+
+    [Fact, Trait("Decision", "C7")]
+    public void C7_WaitEndsAtBackoff_ScanStartsInSameTick()
+    {
+        var c0 = new FakeConnection("55 51 FD FF FC FF FC 07 D4 0A 7E");
+        var provider = new FakePortProvider("COM1");
+        provider.QueueOpen("COM1", null);
+        provider.QueueOpen("COM1", c0);
+        var manager = new ConnectionManager(provider);
+        Assert.Equal(ConnectionState.NotStarted, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(0));
+        Assert.Equal(ConnectionState.WaitingToRetry, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(999));
+        Assert.Equal(ConnectionState.WaitingToRetry, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(1000));
+        Assert.Equal(ConnectionState.Connected, manager.State);
+        Assert.Equal("COM1", manager.ConnectedPort);
+        Assert.False(manager.IsWarningVisible);
+    }
+
+    [Fact, Trait("Decision", "C7")]
+    public void C7_BackoffDoublesAfterEachFailedScan()
+    {
+        var c0 = new FakeConnection("55 52 02 00 00 00 00 00 DE 0A 91");
+        var provider = new FakePortProvider("COM1");
+        provider.QueueOpen("COM1", null);
+        provider.QueueOpen("COM1", null);
+        provider.QueueOpen("COM1", null);
+        provider.QueueOpen("COM1", c0);
+        var manager = new ConnectionManager(provider);
+        Assert.Equal(ConnectionState.NotStarted, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(0));
+        Assert.Equal(ConnectionState.WaitingToRetry, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(1000));
+        Assert.Equal(ConnectionState.WaitingToRetry, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(3000));
+        Assert.Equal(ConnectionState.WaitingToRetry, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(6999));
+        Assert.Equal(ConnectionState.WaitingToRetry, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(7000));
+        Assert.Equal(ConnectionState.Connected, manager.State);
+        Assert.Equal("COM1", manager.ConnectedPort);
+        Assert.False(manager.IsWarningVisible);
+    }
+}
+
+```
+
+Implement FR6-FR8 now as a single file.
+
+### Your previous code
+```csharp
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace Imu.Core;
+
+public interface ISerialConnection : IDisposable
+{
+    // Bytes received since the previous call (empty array if none).
+    // Throws System.IO.IOException if the device has been removed.
+    byte[] ReadAvailable();
+}
+
+public interface ISerialPortProvider
+{
+    IReadOnlyList<string> GetPortNames();
+    // Opens the port at 9600 baud; returns null if it cannot be opened (e.g. busy).
+    ISerialConnection? TryOpen(string portName);
+}
+
+public enum ConnectionState { NotStarted, Detecting, Connected, WaitingToRetry }
+
+public sealed class ConnectionOptions
+{
+    public TimeSpan DetectWindow { get; init; } = TimeSpan.FromSeconds(2);
+    public TimeSpan SilenceTimeout { get; init; } = TimeSpan.FromSeconds(3);
+    public TimeSpan InitialBackoff { get; init; } = TimeSpan.FromSeconds(1);
+    public TimeSpan MaxBackoff { get; init; } = TimeSpan.FromSeconds(10);
+}
+
+public sealed class ConnectionManager : IDisposable
+{
+    private readonly ISerialPortProvider _provider;
+    private readonly ConnectionOptions _options;
+
+    private ConnectionState _state = ConnectionState.NotStarted;
+    private string? _connectedPort;
+    private ISerialConnection? _connection;
+    private PacketAssembler? _assembler;
+
+    private TimeSpan? _detectStart;
+    private string[] _ports = Array.Empty<string>();
+    private int _portIndex;
+
+    private TimeSpan _backoffDuration;
+    private TimeSpan? _backoffEnd;
+    private TimeSpan? _lastPacketTime;
+
+    public ConnectionManager(ISerialPortProvider provider, ConnectionOptions? options = null)
+    {
+        _provider = provider ?? throw new ArgumentNullException(nameof(provider));
+        _options = options ?? new ConnectionOptions();
+        _backoffDuration = _options.InitialBackoff;
+    }
+
+    public ConnectionState State => _state;
+
+    public string? ConnectedPort => _connectedPort;
+
+    public bool IsWarningVisible => _state != ConnectionState.Connected;
+
+    public event Action<byte[]>? PacketReceived;
+
+    public void Tick(TimeSpan now)
+    {
+        switch (_state)
+        {
+            case ConnectionState.NotStarted:
+                StartDetection(now);
+                break;
+            case ConnectionState.Detecting:
+                ProcessDetectionTick(now);
+                break;
+            case ConnectionState.Connected:
+                ProcessConnectedTick(now);
+                break;
+            case ConnectionState.WaitingToRetry:
+                if (_backoffEnd.HasValue && now >= _backoffEnd.Value)
+                {
+                    StartDetection(now);
+                }
+                break;
+        }
+    }
+
+    public void Dispose()
+    {
+        CleanupConnection();
+    }
+
+    private void StartDetection(TimeSpan now)
+    {
+        _state = ConnectionState.Detecting;
+        _connectedPort = null;
+        _detectStart = now;
+        _portIndex = 0;
+        _ports = _provider.GetPortNames().ToArray();
+        Array.Sort(_ports, StringComparer.Ordinal);
+        CleanupConnection();
+    }
+
+    private void ProcessDetectionTick(TimeSpan now)
+    {
+        // Attempt to open ports until we have a connection or run out of ports.
+        while (_connection == null && _state == ConnectionState.Detecting)
+        {
+            if (_portIndex >= _ports.Length)
+            {
+                // No more ports, detection failed.
+                CleanupConnection();
+                SetStateWaitingToRetry(now);
+                return;
+            }
+
+            string portName = _ports[_portIndex++];
+            var conn = _provider.TryOpen(portName);
+            if (conn == null)
+            {
+                // Try next port in the same tick.
+                continue;
+            }
+
+            _connection = conn;
+            _assembler = new PacketAssembler();
+            break;
+        }
+
+        if (_connection == null)
+        {
+            return; // No connection to work with
+        }
+
+        byte[] data;
+        try
+        {
+            data = _connection.ReadAvailable();
+        }
+        catch (IOException)
+        {
+            // Read error, treat as failure.
+            CleanupConnection();
+            ProcessDetectionTick(now); // retry immediately
+            return;
+        }
+
+        bool packetDetected = false;
+        void PacketHandler(byte[] p) => packetDetected = true;
+
+        if (_assembler != null)
+        {
+            _assembler.PacketReceived += PacketHandler;
+            if (data.Length > 0)
+            {
+                _assembler.Feed(data);
+            }
+            _assembler.PacketReceived -= PacketHandler;
+        }
+
+        if (packetDetected)
+        {
+            // Connection established.
+            _connectedPort = _ports[_portIndex - 1];
+            _lastPacketTime = now;
+            // Reset backoff.
+            _backoffDuration = _options.InitialBackoff;
+            _backoffEnd = null;
+            _state = ConnectionState.Connected;
+            return;
+        }
+
+        // Check detection window timeout.
+        if (_detectStart.HasValue && now - _detectStart.Value >= _options.DetectWindow)
+        {
+            CleanupConnection();
+            SetStateWaitingToRetry(now);
+            return;
+        }
+    }
+
+    private void ProcessConnectedTick(TimeSpan now)
+    {
+        if (_connection == null || _assembler == null)
+        {
+            // Should not happen, but handle gracefully.
+            SetStateWaitingToRetry(now);
+            return;
+        }
+
+        byte[] data;
+        try
+        {
+            data = _connection.ReadAvailable();
+        }
+        catch (IOException)
+        {
+            // Connection lost.
+            CleanupConnection();
+            SetStateWaitingToRetry(now);
+            return;
+        }
+
+        var packets = new List<byte[]>();
+        void PacketHandler(byte[] p) => packets.Add(p);
+
+        _assembler.PacketReceived += PacketHandler;
+        if (data.Length > 0)
+        {
+            _assembler.Feed(data);
+        }
+        _assembler.PacketReceived -= PacketHandler;
+
+        if (packets.Count > 0)
+        {
+            _lastPacketTime = now;
+            foreach (var pkt in packets)
+            {
+                PacketReceived?.Invoke(pkt);
+            }
+        }
+
+        // Check silence timeout.
+        if (_lastPacketTime.HasValue && now - _lastPacketTime.Value >= _options.SilenceTimeout)
+        {
+            CleanupConnection();
+            SetStateWaitingToRetry(now);
+        }
+    }
+
+    private void SetStateWaitingToRetry(TimeSpan now)
+    {
+        _state = ConnectionState.WaitingToRetry;
+        _connectedPort = null;
+        _backoffEnd = now + _backoffDuration;
+        // Double backoff for next attempt, capped at MaxBackoff.
+        long newTicks = Math.Min(_options.MaxBackoff.Ticks, _backoffDuration.Ticks * 2);
+        _backoffDuration = TimeSpan.FromTicks(newTicks);
+        CleanupConnection();
+    }
+
+    private void CleanupConnection()
+    {
+        if (_connection != null)
+        {
+            _connection.Dispose();
+            _connection = null;
+        }
+        _assembler = null;
+    }
+}
+
+```
+
+### Feedback on the previous code
+Failing example tests (6 of 6):
+  Imu.Tests.Exp2.PublicTests.C7_BackoffDoublesAfterEachFailedScan: Assert.Equal() Failure: Values differ
+
+Expected: WaitingToRetry
+
+Actual:   Detecting
+  Imu.Tests.Exp2.PublicTests.C4_ReadError_NextPortTriedInSameTick: Assert.Equal() Failure: Values differ
+
+Expected: Connected
+
+Actual:   Detecting
+  Imu.Tests.Exp2.PublicTests.C1_PortsTriedInAscendingOrdinalOrder: Assert.Equal() Failure: Values differ
+
+Expected: Connected
+
+Actual:   WaitingToRetry
+  Imu.Tests.Exp2.PublicTests.C4_OpenFailure_NextPortTriedInSameTick: Assert.Equal() Failure: Values differ
+
+Expected: Connected
+
+Actual:   Detecting
+  Imu.Tests.Exp2.PublicTests.C7_WaitEndsAtBackoff_ScanStartsInSameTick: Assert.Equal() Failure: Values differ
+
+Expected: WaitingToRetry
+
+Actual:   Detecting
+  Imu.Tests.Exp2.PublicTests.HappyPath_SinglePort_ConnectsAndClearsWarning: Assert.Equal() Failure: Values differ
+
+Expected: Connected
+
+Actual:   Detecting
+Source of failing test C7_BackoffDoublesAfterEachFailedScan:
+    [Fact, Trait("Decision", "C7")]
+    public void C7_BackoffDoublesAfterEachFailedScan()
+    {
+        var c0 = new FakeConnection("55 52 02 00 00 00 00 00 DE 0A 91");
+        var provider = new FakePortProvider("COM1");
+        provider.QueueOpen("COM1", null);
+        provider.QueueOpen("COM1", null);
+        provider.QueueOpen("COM1", null);
+        provider.QueueOpen("COM1", c0);
+        var manager = new ConnectionManager(provider);
+        Assert.Equal(ConnectionState.NotStarted, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(0));
+        Assert.Equal(ConnectionState.WaitingToRetry, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(1000));
+        Assert.Equal(ConnectionState.WaitingToRetry, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(3000));
+        Assert.Equal(ConnectionState.WaitingToRetry, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(6999));
+        Assert.Equal(ConnectionState.WaitingToRetry, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(7000));
+        Assert.Equal(ConnectionState.Connected, manager.State);
+        Assert.Equal("COM1", manager.ConnectedPort);
+        Assert.False(manager.IsWarningVisible);
+    }
+Source of failing test C4_ReadError_NextPortTriedInSameTick:
+    [Fact, Trait("Decision", "C4")]
+    public void C4_ReadError_NextPortTriedInSameTick()
+    {
+        var c0 = new FakeConnection("IOException");
+        var c1 = new FakeConnection("55 53 52 00 DC FF A8 DE FB 46 9C");
+        var provider = new FakePortProvider("COM1", "COM2");
+        provider.QueueOpen("COM1", c0);
+        provider.QueueOpen("COM2", c1);
+        var manager = new ConnectionManager(provider);
+        Assert.Equal(ConnectionState.NotStarted, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(100));
+        Assert.Equal(ConnectionState.Connected, manager.State);
+        Assert.Equal("COM2", manager.ConnectedPort);
+        Assert.False(manager.IsWarningVisible);
+    }
+Source of failing test C1_PortsTriedInAscendingOrdinalOrder:
+    [Fact, Trait("Decision", "C1")]
+    public void C1_PortsTriedInAscendingOrdinalOrder()
+    {
+        var c0 = new FakeConnection();
+        var c1 = new FakeConnection("55 53 52 00 DC FF A8 DE FB 46 9C");
+        var provider = new FakePortProvider("COM10", "COM2", "COM1");
+        provider.QueueOpen("COM1", c0);
+        provider.QueueOpen("COM10", c1);
+        var manager = new ConnectionManager(provider);
+        Assert.Equal(ConnectionState.NotStarted, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(0));
+        Assert.Equal(ConnectionState.Detecting, manager.State);
+        Assert.Null(manager.ConnectedPort);
+        Assert.True(manager.IsWarningVisible);
+
+        manager.Tick(TimeSpan.FromMilliseconds(2500));
+        Assert.Equal(ConnectionState.Connected, manager.State);
+        Assert.Equal("COM10", manager.ConnectedPort);
+        Assert.False(manager.IsWarningVisible);
+    }
+
+Fix the code and return the complete updated file in a single ```csharp code block.

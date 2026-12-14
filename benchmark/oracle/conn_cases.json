@@ -1,0 +1,2407 @@
+[
+ {
+  "name": "HappyPath_SinglePort_ConnectsAndClearsWarning",
+  "decision": "HappyPath",
+  "split": "public",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   100
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 100,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C1_PortsTriedInAscendingOrdinalOrder",
+  "decision": "C1",
+  "split": "public",
+  "ports": [
+   "COM10",
+   "COM2",
+   "COM1"
+  ],
+  "conns": [
+   [],
+   [
+    "55 53 52 00 DC FF A8 DE FB 46 9C"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM10",
+    1
+   ]
+  ],
+  "steps": [
+   0,
+   2500
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "Detecting",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 2500,
+    "state": "Connected",
+    "port": "COM10",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C4_OpenFailure_NextPortTriedInSameTick",
+  "decision": "C4",
+  "split": "public",
+  "ports": [
+   "COM1",
+   "COM2"
+  ],
+  "conns": [
+   [
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM2",
+    0
+   ]
+  ],
+  "steps": [
+   100
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 100,
+    "state": "Connected",
+    "port": "COM2",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C4_ReadError_NextPortTriedInSameTick",
+  "decision": "C4",
+  "split": "public",
+  "ports": [
+   "COM1",
+   "COM2"
+  ],
+  "conns": [
+   [
+    "IOException"
+   ],
+   [
+    "55 53 52 00 DC FF A8 DE FB 46 9C"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM2",
+    1
+   ]
+  ],
+  "steps": [
+   100
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 100,
+    "state": "Connected",
+    "port": "COM2",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C7_WaitEndsAtBackoff_ScanStartsInSameTick",
+  "decision": "C7",
+  "split": "public",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   999,
+   1000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 999,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 1000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C7_BackoffDoublesAfterEachFailedScan",
+  "decision": "C7",
+  "split": "public",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   1000,
+   3000,
+   6999,
+   7000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 1000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 3000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 6999,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 7000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C1_MultiDigitNamesSortedOrdinally",
+  "decision": "C1",
+  "split": "hidden",
+  "ports": [
+   "COM3",
+   "COM1",
+   "COM20",
+   "COM2"
+  ],
+  "conns": [
+   [],
+   [],
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E"
+   ],
+   [
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM2",
+    1
+   ],
+   [
+    "COM20",
+    2
+   ],
+   [
+    "COM3",
+    3
+   ]
+  ],
+  "steps": [
+   0,
+   2500,
+   5000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "Detecting",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 2500,
+    "state": "Detecting",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 5000,
+    "state": "Connected",
+    "port": "COM20",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C1_OrdinalIsCaseSensitive",
+  "decision": "C1",
+  "split": "hidden",
+  "ports": [
+   "com1",
+   "COM2"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E"
+   ],
+   [
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "com1",
+    0
+   ],
+   [
+    "COM2",
+    1
+   ]
+  ],
+  "steps": [
+   0
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM2",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C2_PortsEnumeratedOnceAtScanStart",
+  "decision": "C2",
+  "split": "hidden",
+  "ports": [
+   "COM1",
+   "COM2",
+   "COM3"
+  ],
+  "conns": [
+   [],
+   [],
+   []
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM2",
+    1
+   ],
+   [
+    "COM3",
+    2
+   ]
+  ],
+  "steps": [
+   0,
+   2500,
+   5000,
+   7500,
+   8500
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "enums"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "enums": 0
+   },
+   {
+    "after": 0,
+    "state": "Detecting",
+    "port": null,
+    "warning": true,
+    "enums": 1
+   },
+   {
+    "after": 2500,
+    "state": "Detecting",
+    "port": null,
+    "warning": true,
+    "enums": 1
+   },
+   {
+    "after": 5000,
+    "state": "Detecting",
+    "port": null,
+    "warning": true,
+    "enums": 1
+   },
+   {
+    "after": 7500,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "enums": 1
+   },
+   {
+    "after": 8500,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "enums": 2
+   }
+  ]
+ },
+ {
+  "name": "C2_PortAddedDuringScanWaitsForNextScan",
+  "decision": "C2",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [],
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   [
+    "ports",
+    [
+     "COM1",
+     "COM2"
+    ]
+   ],
+   [
+    "open",
+    "COM2",
+    1
+   ],
+   2500,
+   3500
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "enums"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "enums": 0
+   },
+   {
+    "after": 0,
+    "state": "Detecting",
+    "port": null,
+    "warning": true,
+    "enums": 1
+   },
+   {
+    "after": 2500,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "enums": 1
+   },
+   {
+    "after": 3500,
+    "state": "Connected",
+    "port": "COM2",
+    "warning": false,
+    "enums": 2
+   }
+  ]
+ },
+ {
+  "name": "C3_DetectWindowOpenOneMsBeforeExpiry",
+  "decision": "C3",
+  "split": "hidden",
+  "ports": [
+   "COM1",
+   "COM2"
+  ],
+  "conns": [
+   [],
+   [
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM2",
+    1
+   ]
+  ],
+  "steps": [
+   1000,
+   2999
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 1000,
+    "state": "Detecting",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 2999,
+    "state": "Detecting",
+    "port": null,
+    "warning": true
+   }
+  ]
+ },
+ {
+  "name": "C3_DetectWindowExpiresAtThreshold",
+  "decision": "C3",
+  "split": "hidden",
+  "ports": [
+   "COM1",
+   "COM2"
+  ],
+  "conns": [
+   [],
+   [
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM2",
+    1
+   ]
+  ],
+  "steps": [
+   1000,
+   3000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 1000,
+    "state": "Detecting",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 3000,
+    "state": "Connected",
+    "port": "COM2",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C4_OpenFailureThenReadErrorThenConnect",
+  "decision": "C4",
+  "split": "hidden",
+  "ports": [
+   "COM1",
+   "COM2",
+   "COM3"
+  ],
+  "conns": [
+   [
+    "IOException"
+   ],
+   [
+    "55 53 52 00 DC FF A8 DE FB 46 9C"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM2",
+    0
+   ],
+   [
+    "COM3",
+    1
+   ]
+  ],
+  "steps": [
+   0
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM3",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C4_ReadErrorAfterSilentReads",
+  "decision": "C4",
+  "split": "hidden",
+  "ports": [
+   "COM1",
+   "COM2"
+  ],
+  "conns": [
+   [
+    "",
+    "IOException"
+   ],
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM2",
+    1
+   ]
+  ],
+  "steps": [
+   0,
+   500
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "Detecting",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 500,
+    "state": "Connected",
+    "port": "COM2",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C5_TwoPacketsInConnectingRead",
+  "decision": "C5",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E 55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   100
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "packets"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "packets": []
+   },
+   {
+    "after": 100,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false,
+    "packets": [
+     "55 51 FD FF FC FF FC 07 D4 0A 7E",
+     "55 52 02 00 00 00 00 00 DE 0A 91"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "C5_ConnectingPacketThenLaterPackets",
+  "decision": "C5",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 53 52 00 DC FF A8 DE FB 46 9C",
+    "55 52 02 00 00 00 00 00 DE 0A 91 55 51 FD FF FC FF FC 07 D4 0A 7E"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   500
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "packets"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "packets": []
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false,
+    "packets": [
+     "55 53 52 00 DC FF A8 DE FB 46 9C"
+    ]
+   },
+   {
+    "after": 500,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false,
+    "packets": [
+     "55 53 52 00 DC FF A8 DE FB 46 9C",
+     "55 52 02 00 00 00 00 00 DE 0A 91",
+     "55 51 FD FF FC FF FC 07 D4 0A 7E"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "C6_SilenceFromConnectTime_OneMsBefore",
+  "decision": "C6",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 53 52 00 DC FF A8 DE FB 46 9C"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   5000,
+   7999
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 5000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 7999,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C6_SilenceFromConnectTime_AtThreshold",
+  "decision": "C6",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 53 52 00 DC FF A8 DE FB 46 9C"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   5000,
+   8000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 5000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 8000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   }
+  ]
+ },
+ {
+  "name": "C6_SilenceFromLastPacket_OneMsBefore",
+  "decision": "C6",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E",
+    "",
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   1000,
+   2000,
+   4999
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 1000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 2000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 4999,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C6_SilenceFromLastPacket_AtThreshold",
+  "decision": "C6",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E",
+    "",
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   1000,
+   2000,
+   5000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 1000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 2000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 5000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   }
+  ]
+ },
+ {
+  "name": "C6_InvalidPacketDoesNotResetSilence",
+  "decision": "C6",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E",
+    "55 51 FD FF FC FF FC 07 D4 0A 7F"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   2000,
+   3000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 2000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 3000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   }
+  ]
+ },
+ {
+  "name": "C7_WaitOneMsBeforeBackoff",
+  "decision": "C7",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [],
+  "opens": [
+   [
+    "COM1",
+    null
+   ]
+  ],
+  "steps": [
+   10000,
+   10999
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 10000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 10999,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   }
+  ]
+ },
+ {
+  "name": "C7_WaitEndsAtBackoff_ConnectsInSameTick",
+  "decision": "C7",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 53 52 00 DC FF A8 DE FB 46 9C"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   10000,
+   11000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 10000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 11000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C7_BackoffCapsAtMaxBackoff",
+  "decision": "C7",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   1000,
+   2999,
+   3000,
+   7000,
+   14999,
+   15000,
+   25000,
+   34999,
+   35000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 1000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 2999,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 3000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 7000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 14999,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 15000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 25000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 34999,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 35000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C7_FirstWaitAfterLossIsInitialBackoff",
+  "decision": "C7",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E",
+    "IOException"
+   ],
+   [
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM1",
+    1
+   ]
+  ],
+  "steps": [
+   0,
+   1000,
+   1999,
+   2000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 1000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 1999,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 2000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C8_ConnectResetsFailureCount",
+  "decision": "C8",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E",
+    "IOException"
+   ],
+   [
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    null
+   ],
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM1",
+    1
+   ]
+  ],
+  "steps": [
+   0,
+   1000,
+   3000,
+   4000,
+   4999,
+   5000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 1000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 3000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 4000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 4999,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 5000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C9_DisposedWhenDetectWindowExpires",
+  "decision": "C9",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   []
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   2500,
+   "dispose"
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "disposed"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     0
+    ]
+   },
+   {
+    "after": 0,
+    "state": "Detecting",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     0
+    ]
+   },
+   {
+    "after": 2500,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     1
+    ]
+   },
+   {
+    "after": "dispose",
+    "disposed": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "name": "C9_DisposedOnReadErrorWhileDetecting",
+  "decision": "C9",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "IOException"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   "dispose"
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "disposed"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     0
+    ]
+   },
+   {
+    "after": 0,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     1
+    ]
+   },
+   {
+    "after": "dispose",
+    "disposed": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "name": "C9_DisposedOnSilenceLoss",
+  "decision": "C9",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 53 52 00 DC FF A8 DE FB 46 9C"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   3500,
+   "dispose"
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "disposed"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     0
+    ]
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false,
+    "disposed": [
+     0
+    ]
+   },
+   {
+    "after": 3500,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     1
+    ]
+   },
+   {
+    "after": "dispose",
+    "disposed": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "name": "C9_DisposedOnReadErrorWhileConnected",
+  "decision": "C9",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 53 52 00 DC FF A8 DE FB 46 9C",
+    "IOException"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   1000,
+   "dispose"
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "disposed"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     0
+    ]
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false,
+    "disposed": [
+     0
+    ]
+   },
+   {
+    "after": 1000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     1
+    ]
+   },
+   {
+    "after": "dispose",
+    "disposed": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "name": "C9_DisposedOnceByManagerDispose",
+  "decision": "C9",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   "dispose",
+   "dispose"
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "disposed"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     0
+    ]
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false,
+    "disposed": [
+     0
+    ]
+   },
+   {
+    "after": "dispose",
+    "disposed": [
+     1
+    ]
+   },
+   {
+    "after": "dispose",
+    "disposed": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "name": "C9_DisposedByManagerDisposeWhileDetecting",
+  "decision": "C9",
+  "split": "hidden",
+  "ports": [
+   "COM1",
+   "COM2"
+  ],
+  "conns": [
+   [],
+   [
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM2",
+    1
+   ]
+  ],
+  "steps": [
+   0,
+   "dispose"
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "disposed"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     0,
+     0
+    ]
+   },
+   {
+    "after": 0,
+    "state": "Detecting",
+    "port": null,
+    "warning": true,
+    "disposed": [
+     0,
+     0
+    ]
+   },
+   {
+    "after": "dispose",
+    "disposed": [
+     1,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "name": "C10_NoBytesCarriedToNextPort",
+  "decision": "C10",
+  "split": "hidden",
+  "ports": [
+   "COM1",
+   "COM2"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC"
+   ],
+   [
+    "FF FC 07 D4 0A 7E"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM2",
+    1
+   ]
+  ],
+  "steps": [
+   0,
+   2500
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "Detecting",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 2500,
+    "state": "Detecting",
+    "port": null,
+    "warning": true
+   }
+  ]
+ },
+ {
+  "name": "C10_NoBytesCarriedAcrossReconnect",
+  "decision": "C10",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E",
+    "55 51 FD FF FC"
+   ],
+   [
+    "FF FC 07 D4 0A 7E"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ],
+   [
+    "COM1",
+    1
+   ]
+  ],
+  "steps": [
+   0,
+   1000,
+   3500,
+   4500
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 1000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   },
+   {
+    "after": 3500,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 4500,
+    "state": "Detecting",
+    "port": null,
+    "warning": true
+   }
+  ]
+ },
+ {
+  "name": "C11_EmptyPortListFailsScan",
+  "decision": "C11",
+  "split": "hidden",
+  "ports": [],
+  "conns": [],
+  "opens": [],
+  "steps": [
+   0,
+   999,
+   1000,
+   2999,
+   3000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 999,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 1000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 2999,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 3000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   }
+  ]
+ },
+ {
+  "name": "C11_PortAppearsAfterEmptyScan",
+  "decision": "C11",
+  "split": "hidden",
+  "ports": [],
+  "conns": [
+   [
+    "55 53 52 00 DC FF A8 DE FB 46 9C"
+   ]
+  ],
+  "opens": [],
+  "steps": [
+   0,
+   [
+    "ports",
+    [
+     "COM1"
+    ]
+   ],
+   [
+    "open",
+    "COM1",
+    0
+   ],
+   1000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 0,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true
+   },
+   {
+    "after": 1000,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false
+   }
+  ]
+ },
+ {
+  "name": "C12_NoEnumerationWhileWaiting",
+  "decision": "C12",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [],
+  "opens": [
+   [
+    "COM1",
+    null
+   ]
+  ],
+  "steps": [
+   0,
+   200,
+   500,
+   999,
+   1000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "enums"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "enums": 0
+   },
+   {
+    "after": 0,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "enums": 1
+   },
+   {
+    "after": 200,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "enums": 1
+   },
+   {
+    "after": 500,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "enums": 1
+   },
+   {
+    "after": 999,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "enums": 1
+   },
+   {
+    "after": 1000,
+    "state": "WaitingToRetry",
+    "port": null,
+    "warning": true,
+    "enums": 2
+   }
+  ]
+ },
+ {
+  "name": "C12_TickAfterDisposeDoesNothing",
+  "decision": "C12",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   "dispose",
+   0,
+   1000
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "enums"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "enums": 0
+   },
+   {
+    "after": "dispose",
+    "enums": 0
+   },
+   {
+    "after": 0,
+    "enums": 0
+   },
+   {
+    "after": 1000,
+    "enums": 0
+   }
+  ]
+ },
+ {
+  "name": "C12_TickAfterDisposeRaisesNoPackets",
+  "decision": "C12",
+  "split": "hidden",
+  "ports": [
+   "COM1"
+  ],
+  "conns": [
+   [
+    "55 51 FD FF FC FF FC 07 D4 0A 7E",
+    "55 52 02 00 00 00 00 00 DE 0A 91"
+   ]
+  ],
+  "opens": [
+   [
+    "COM1",
+    0
+   ]
+  ],
+  "steps": [
+   0,
+   "dispose",
+   500
+  ],
+  "observe": [
+   "state",
+   "port",
+   "warning",
+   "enums",
+   "packets"
+  ],
+  "trace": [
+   {
+    "after": null,
+    "state": "NotStarted",
+    "port": null,
+    "warning": true,
+    "enums": 0,
+    "packets": []
+   },
+   {
+    "after": 0,
+    "state": "Connected",
+    "port": "COM1",
+    "warning": false,
+    "enums": 1,
+    "packets": [
+     "55 51 FD FF FC FF FC 07 D4 0A 7E"
+    ]
+   },
+   {
+    "after": "dispose",
+    "enums": 1,
+    "packets": [
+     "55 51 FD FF FC FF FC 07 D4 0A 7E"
+    ]
+   },
+   {
+    "after": 500,
+    "enums": 1,
+    "packets": [
+     "55 51 FD FF FC FF FC 07 D4 0A 7E"
+    ]
+   }
+  ]
+ }
+]

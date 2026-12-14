@@ -1,0 +1,1 @@
+{"round": 0, "role": "gen", "model": "ollama:gpt-oss-20b-16k", "wall_s": 129.35108320007566, "input_tokens": 1337, "output_tokens": 2405, "reasoning_chars": 2578, "finish_reason": "stop", "response_chars": 8748}

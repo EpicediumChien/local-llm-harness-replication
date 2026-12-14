@@ -1,0 +1,88 @@
+﻿=== RUN 1 start 2026-11-29T10:05:58 ===
+contract mode 'signatures': removed sections ['## Clarifications']
+[1/5] experiment=2 model=ollama:gpt-oss-20b-32k branch=B rep=4 condition=fb-context_att-2
+    attempt 1/2
+    hidden=0.788 public=1.000 rounds=3 wall=700.4s
+[2/5] experiment=2 model=ollama:gpt-oss-20b-32k branch=B rep=2 condition=fb-context_att-2
+    attempt 1/2
+    hidden=0.727 public=1.000 rounds=3 wall=785.7s
+[3/5] experiment=2 model=ollama:gpt-oss-20b-32k branch=B rep=1 condition=fb-context_att-2
+    attempt 1/2
+    attempt 2/2
+    hidden=0.515 public=0.667 rounds=4 wall=2537.2s
+[4/5] experiment=2 model=ollama:gpt-oss-20b-32k branch=B rep=5 condition=fb-context_att-2
+    attempt 1/2
+    attempt 2/2
+    hidden=0.455 public=1.000 rounds=4 wall=4587.4s
+[5/5] experiment=2 model=ollama:gpt-oss-20b-32k branch=B rep=3 condition=fb-context_att-2
+    attempt 1/2
+    WARNING round 0: answer cut off by the output/context limit (28000 output tokens, 0 characters of content)
+    attempt 2/2
+    hidden=0.515 public=0.667 rounds=4 wall=4106.8s
+=== RUN 1 exit 0 2026-11-29T13:41:05 ===
+=== RUN 2 start 2026-11-29T13:41:05 ===
+contract mode 'signatures': removed sections ['## Clarifications']
+skeleton compiles
+[1/5] experiment=2 model=ollama:qwen2.5-coder-14b-16k branch=B rep=4 condition=scaf-provided-types_fb-context_t-0.7_hints2_att-2
+    attempt 1/2
+    attempt 2/2
+    hidden=0.242 public=0.500 rounds=4 wall=1213.4s
+[2/5] experiment=2 model=ollama:qwen2.5-coder-14b-16k branch=B rep=2 condition=scaf-provided-types_fb-context_t-0.7_hints2_att-2
+    attempt 1/2
+    attempt 2/2
+    hidden=0.212 public=0.500 rounds=4 wall=1085.8s
+[3/5] experiment=2 model=ollama:qwen2.5-coder-14b-16k branch=B rep=1 condition=scaf-provided-types_fb-context_t-0.7_hints2_att-2
+    attempt 1/2
+    attempt 2/2
+    hidden=0.091 public=0.333 rounds=4 wall=1110.5s
+[4/5] experiment=2 model=ollama:qwen2.5-coder-14b-16k branch=B rep=5 condition=scaf-provided-types_fb-context_t-0.7_hints2_att-2
+    attempt 1/2
+    attempt 2/2
+    hidden=0.091 public=0.333 rounds=4 wall=1207.3s
+[5/5] experiment=2 model=ollama:qwen2.5-coder-14b-16k branch=B rep=3 condition=scaf-provided-types_fb-context_t-0.7_hints2_att-2
+    attempt 1/2
+    attempt 2/2
+    hidden=0.061 public=0.333 rounds=4 wall=1213.6s
+=== RUN 2 exit 0 2026-11-29T15:22:31 ===
+=== RUN 3 start 2026-11-29T15:22:31 ===
+contract mode 'signatures': removed sections ['## Clarifications']
+skeleton compiles
+[1/5] experiment=2 model=ollama:qwen2.5-coder-14b-16k branch=B rep=4 condition=scaf-provided-types_fb-context_t-0.7_hints2
+    hidden=0.152 public=0.333 rounds=4 wall=445.0s
+[2/5] experiment=2 model=ollama:qwen2.5-coder-14b-16k branch=B rep=2 condition=scaf-provided-types_fb-context_t-0.7_hints2
+    hidden=0.000 public=0.000 rounds=4 wall=587.1s
+[3/5] experiment=2 model=ollama:qwen2.5-coder-14b-16k branch=B rep=1 condition=scaf-provided-types_fb-context_t-0.7_hints2
+    hidden=0.000 public=0.167 rounds=4 wall=555.1s
+[4/5] experiment=2 model=ollama:qwen2.5-coder-14b-16k branch=B rep=5 condition=scaf-provided-types_fb-context_t-0.7_hints2
+    hidden=0.000 public=0.000 rounds=4 wall=702.2s
+[5/5] experiment=2 model=ollama:qwen2.5-coder-14b-16k branch=B rep=3 condition=scaf-provided-types_fb-context_t-0.7_hints2
+    hidden=0.061 public=0.167 rounds=4 wall=543.1s
+=== RUN 3 exit 0 2026-11-29T16:11:49 ===
+=== RUN 4 start 2026-11-29T16:11:49 ===
+contract mode 'signatures': removed sections ['## Clarifications']
+[1/5] experiment=2 model=ollama:gpt-oss-20b-16k branch=B rep=4 condition=fb-context_att-2
+    attempt 1/2
+    WARNING round 0: answer cut off by the output/context limit (13216 output tokens, 0 characters of content)
+    attempt 2/2
+    hidden=0.879 public=1.000 rounds=3 wall=2367.9s
+[2/5] experiment=2 model=ollama:gpt-oss-20b-16k branch=B rep=2 condition=fb-context_att-2
+    attempt 1/2
+    attempt 2/2
+    WARNING round 3: answer cut off by the output/context limit (10433 output tokens, 0 characters of content)
+    hidden=0.606 public=0.833 rounds=4 wall=2664.0s
+[3/5] experiment=2 model=ollama:gpt-oss-20b-16k branch=B rep=1 condition=fb-context_att-2
+    attempt 1/2
+    WARNING round 1: answer cut off by the output/context limit (11289 output tokens, 0 characters of content)
+    attempt 2/2
+    hidden=0.848 public=1.000 rounds=3 wall=2653.2s
+[4/5] experiment=2 model=ollama:gpt-oss-20b-16k branch=B rep=5 condition=fb-context_att-2
+    attempt 1/2
+    WARNING round 0: answer cut off by the output/context limit (13216 output tokens, 0 characters of content)
+    WARNING round 2: answer cut off by the output/context limit (11277 output tokens, 0 characters of content)
+    attempt 2/2
+    hidden=0.727 public=1.000 rounds=3 wall=2360.6s
+[5/5] experiment=2 model=ollama:gpt-oss-20b-16k branch=B rep=3 condition=fb-context_att-2
+    attempt 1/2
+    hidden=0.939 public=1.000 rounds=2 wall=748.3s
+=== RUN 4 exit 0 2026-11-29T19:14:35 ===
+ALL DONE

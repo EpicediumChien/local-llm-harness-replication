@@ -1,0 +1,24 @@
+model,condition,branch,runs,hidden,mean,median,min,builds,all_public,wall_min,out_tokens,attempts,oracle_best,versions,rule
+gpt-oss-20b-16k,base,B,5,27 28 20 18 25,23.6,25,18,5,2,17.8,24812,1,23.6,5.4,-
+gpt-oss-20b-16k,fb-context_att-2,B,5,28 20 31 29 24,26.4,28,20,5,4,36.0,47030,1.8,26.4,5.5,not shown
+gpt-oss-20b-16k,re-high,B,1,0,0,0,0,1,0,41.4,52094,1,0,5.0,not shown
+gpt-oss-20b-16k,re-high_review-self,B,1,0,0,0,0,1,0,37.1,52094,1,0,5.0,not shown
+gpt-oss-20b-16k,re-low,B,1,0,0,0,0,1,0,6.2,8726,1,2,5.0,not shown
+gpt-oss-20b-16k,review-self,B,1,0,0,0,0,0,0,29.1,38313,1,0,5.2,not shown
+gpt-oss-20b-32k,base,B,5,22 27 11 22 24,21.2,22,11,5,4,25.4,31358,1,22,5.3,-
+gpt-oss-20b-32k,fb-context,B,5,26 26 8 25 24,21.8,25,8,5,4,18.2,23712,1,21.8,5.3,not shown
+gpt-oss-20b-32k,fb-context_att-2,B,5,17 24 17 26 15,19.8,17,15,5,3,42.4,49558,1.6,19.8,5.5,not shown
+gpt-oss-20b-32k,fb-context_restart_sel-best,B,5,27 2 25 17 14,17,17,2,5,2,19.5,26186,1,17,5.4,not shown
+gpt-oss-20b-32k,re-high,B,1,0,0,0,0,0,0,85.7,112000,1,0,5.1,not shown
+gpt-oss-20b-32k,review-self_rev-re-low,B,1,0,0,0,0,0,0,40.8,51843,1,0,5.3,not shown
+qwen2.5-coder-14b-16k,base,B,5,0 0 0 0 0,0,0,0,0,0,8.2,3206,1,0,5.4,-
+qwen2.5-coder-14b-16k,scaf-provided-types,B,1,0,0,0,0,0,0,8.8,2944,1,0,5.1,not shown
+qwen2.5-coder-14b-16k,scaf-provided-types_fb-context,B,1,0,0,0,0,0,0,9.3,2993,1,0,5.2,not shown
+qwen2.5-coder-14b-16k,scaf-provided-types_fb-context_n-3_t-0.7,B,1,0,0,0,0,0,0,12.0,4728,1,0,5.3,not shown
+qwen2.5-coder-14b-16k,scaf-provided-types_fb-context_t-0.7,B,5,0 0 0 4 0,0.8,0,0,2,0,7.9,2943,1,0.8,"5.2,5.3",helps
+qwen2.5-coder-14b-16k,scaf-provided-types_fb-context_t-0.7_hints,B,5,0 2 7 0 2,2.2,2,0,4,0,8.2,3024,1,2.2,5.4,helps
+qwen2.5-coder-14b-16k,scaf-provided-types_fb-context_t-0.7_hints2,B,5,0 0 2 5 0,1.4,0,0,4,0,9.4,3019,1,2.2,5.5,helps
+qwen2.5-coder-14b-16k,scaf-provided-types_fb-context_t-0.7_hints2_att-2,B,5,3 7 2 8 3,4.6,3,2,5,0,19.4,6076,2,4.6,5.5,helps
+qwen2.5-coder-14b-16k,scaf-provided-types_fb-context_t-0.7_hints_restart_sel-best,B,5,0 3 0 0 2,1,0,0,4,0,7.8,3027,1,1,5.4,helps
+qwen2.5-coder-14b-16k,scaf-skeleton,B,1,0,0,0,0,0,0,9.5,3583,1,0,5.0,not shown
+qwen2.5-coder-14b-16k,scaf-skeleton_repair-patch,B,1,0,0,0,0,0,0,7.1,2766,1,0,5.0,not shown

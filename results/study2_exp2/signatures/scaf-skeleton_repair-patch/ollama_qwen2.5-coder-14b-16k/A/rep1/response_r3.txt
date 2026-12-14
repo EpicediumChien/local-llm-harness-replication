@@ -1,0 +1,69 @@
+```csharp
+<<<<<<< SEARCH
+    public void Tick(TimeSpan now) => throw new NotImplementedException(); // now: monotonic, non-decreasing
+=======
+    public void Tick(TimeSpan now)
+    {
+        switch (_state)
+        {
+            case ConnectionState.NotStarted:
+                _state = ConnectionState.Detecting;
+                _nextAttemptTime = now;
+                break;
+
+            case ConnectionState.Detecting:
+                if (now >= _nextAttemptTime)
+                {
+                    _nextAttemptTime = now + _options.DetectWindow;
+                    foreach (var portName in _provider.GetPortNames())
+                    {
+                        _serialConnection = _provider.TryOpen(portName);
+                        if (_serialConnection != null)
+                        {
+                            _connectedPort = portName;
+                            _state = ConnectionState.Connected;
+                            _lastPacketReceivedTime = now;
+                            return;
+                        }
+                    }
+                    _state = ConnectionState.WaitingToRetry;
+                }
+                break;
+
+            case ConnectionState.Connected:
+                if (now >= _nextAttemptTime)
+                {
+                    _state = ConnectionState.WaitingToRetry;
+                }
+                else
+                {
+                    try
+                    {
+                        var data = _serialConnection.ReadAvailable();
+                        _packetAssembler.Feed(data);
+                        if (data.Length > 0)
+                        {
+                            _lastPacketReceivedTime = now;
+                            _isWarningVisible = false;
+                        }
+                    }
+                    catch (IOException)
+                    {
+                        _state = ConnectionState.WaitingToRetry;
+                    }
+                }
+                break;
+
+            case ConnectionState.WaitingToRetry:
+                if (now >= _nextAttemptTime)
+                {
+                    _state = ConnectionState.Detecting;
+                    _nextAttemptTime = now + _backoff;
+                    _backoff = Math.Min(_backoff * 2, _options.MaxBackoff);
+                    _isWarningVisible = true;
+                }
+                break;
+        }
+    }
+>>>>>>> REPLACE
+```
